@@ -1329,6 +1329,22 @@ def _is_message_row(obj):
         return False
 
 
+def _replied_message_of(obj):
+    """The quoted message block of a reply, or None when the message is not a reply."""
+    try:
+        for item in obj.children:
+            if item.UIAAutomationId == "Reply":
+                # Unigram can keep the text in a child of the quote block
+                if not item.name:
+                    child = item.firstChild
+                    if child is not None:
+                        return child
+                return item
+    except Exception:
+        pass
+    return None
+
+
 def _comments_button_of(obj):
     """The link or button under a channel post that opens its comments."""
     try:
@@ -1411,9 +1427,7 @@ class Message_list_item(ListItem):
         if self.selected_media > 0:
             self.script_next_media(gesture, True)
             return
-        answer = next((item for item in self.children if item.UIAAutomationId == "Reply"), None)
-        if answer and answer.name == "":
-            answer = answer.firstChild
+        answer = _replied_message_of(self)
         if scriptHandler.getLastScriptRepeatCount() == 0 and answer: message(answer.name)
         elif scriptHandler.getLastScriptRepeatCount() == 1 and answer: answer.doAction()
 
@@ -2051,6 +2065,7 @@ class AppModule(appModuleHandler.AppModule):
         # Fallback: Enter replies even when a message row did not get the Message_list_item class
         self.bindGesture("kb:enter", "enterReplyFallback")
         self.bindGesture("kb:numpadEnter", "enterReplyFallback")
+        self.bindGesture("kb:leftArrow", "leftArrowReplyFallback")
         self.last_message_before_comments = None
         self.comments_message_index = None
         self.comments_message_text = None
@@ -2104,6 +2119,24 @@ class AppModule(appModuleHandler.AppModule):
                 return
         if not self._start_context_menu_command((icons_from_context_menu["reply"],)):
             gesture.send()
+
+    @script(
+        # TRANSLATORS: Input help message for announcing the original message that was replied to
+        description=_("Announce the original message, the message that was replied to"),
+    )
+    def script_leftArrowReplyFallback(self, gesture):
+        """Reads the replied message on Left arrow when the message row has no Message_list_item class (Unigram 12.8).
+        A second press moves to the replied message, as in UnigramPlusRussianMod."""
+        target = self._message_object_for(api.getFocusObject())
+        quote = _replied_message_of(target) if target is not None else None
+        if quote is None or self._is_message_selection_mode(target):
+            # Not a reply, or a selection mode move: Left arrow stays Unigram's own key
+            gesture.send()
+            return
+        if scriptHandler.getLastScriptRepeatCount() == 0:
+            message(quote.name)
+        else:
+            quote.doAction()
 
     scriptCategory = "Unigram Ultra"
     profile_panel_element = False
