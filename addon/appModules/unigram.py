@@ -2065,7 +2065,6 @@ class AppModule(appModuleHandler.AppModule):
         # Fallback: Enter replies even when a message row did not get the Message_list_item class
         self.bindGesture("kb:enter", "enterReplyFallback")
         self.bindGesture("kb:numpadEnter", "enterReplyFallback")
-        self.bindGesture("kb:leftArrow", "leftArrowReplyFallback")
         self.last_message_before_comments = None
         self.comments_message_index = None
         self.comments_message_text = None
@@ -2120,23 +2119,6 @@ class AppModule(appModuleHandler.AppModule):
         if not self._start_context_menu_command((icons_from_context_menu["reply"],)):
             gesture.send()
 
-    @script(
-        # TRANSLATORS: Input help message for announcing the original message that was replied to
-        description=_("Announce the original message, the message that was replied to"),
-    )
-    def script_leftArrowReplyFallback(self, gesture):
-        """Reads the replied message on Left arrow when the message row has no Message_list_item class (Unigram 12.8).
-        A second press moves to the replied message, as in UnigramPlusRussianMod."""
-        target = self._message_object_for(api.getFocusObject())
-        quote = _replied_message_of(target) if target is not None else None
-        if quote is None or self._is_message_selection_mode(target):
-            # Not a reply, or a selection mode move: Left arrow stays Unigram's own key
-            gesture.send()
-            return
-        if scriptHandler.getLastScriptRepeatCount() == 0:
-            message(quote.name)
-        else:
-            quote.doAction()
 
     scriptCategory = "Unigram Ultra"
     profile_panel_element = False
@@ -4861,6 +4843,11 @@ class AppModule(appModuleHandler.AppModule):
                     return
                 elif obj.name.startswith("forumTopic {"):
                     # A forum topic cell (Unigram 12.x topic list) is not a message (from PR #18)
+                    return
+                if _is_message_row(obj):
+                    # Unigram 12.8 leaves the row's automation id empty, so the keywords below never
+                    # match it and the row got no message class at all
+                    clsList.insert(0, Message_list_item)
                     return
                 # We check whether the element contains phrases that will help us identify it as a message
                 keywords = keywordsInMessages.get(conf.get("lang"), keywordsInMessages["en"])
