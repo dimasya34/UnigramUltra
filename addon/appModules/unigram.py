@@ -1309,8 +1309,18 @@ class Audio_and_video_button:
 
 
 # Words in the name of the button that opens a channel post's comments, where Unigram has no
-# "Thread" link (the Russian mod's list, plus English and Ukrainian).
+# "Thread" link (the Russian mod's list, plus English and Ukrainian). The add-on's own word for
+# comments is added too, so a translated build matches as well.
 _COMMENTS_BUTTON_WORDS = ("comment", "коммент", "коментар")
+
+
+def _comments_button_words():
+    words = _COMMENTS_BUTTON_WORDS
+    try:
+        localized = _("Comments").lower()
+    except Exception:
+        return words
+    return words if localized in words else words + (localized,)
 
 
 def _is_message_row(obj):
@@ -1358,7 +1368,7 @@ def _comments_button_of(obj):
             if (
                 item.role == Role.BUTTON
                 and item.UIAAutomationId == "ActionButton"
-                and any(word in (item.name or "").lower() for word in _COMMENTS_BUTTON_WORDS)
+                and any(word in (item.name or "").lower() for word in _comments_button_words())
             ):
                 return item
         except Exception:
@@ -1366,8 +1376,19 @@ def _comments_button_of(obj):
     return None
 
 
-def _open_comments(app, comments):
+def _remember_comments_origin(app, post):
+    """Keep the post that opens the comments, so Escape returns the focus to it, as Ctrl+Alt+C does."""
+    app.last_message_before_comments = post
+    position_info = getattr(post, "positionInfo", None)
+    app.comments_message_index = position_info["indexInGroup"] if position_info and "indexInGroup" in position_info else None
+    app.comments_message_text = post.name.split("\n")[0][:100] if post.name else None
+    app.comments_message_caret_position = app.get_caret_position() if hasattr(app, "get_caret_position") else None
+
+
+def _open_comments(app, comments, post=None):
     """Announce the comments button, press it, then put the focus in the new comment field."""
+    if post is not None:
+        _remember_comments_origin(app, post)
     try:
         message(comments.name)
     except Exception:
@@ -1390,21 +1411,6 @@ def _open_comments(app, comments):
                 pass
 
     core.callLater(300, focus_comment_field)
-
-
-def _find_message_box(app):
-    """The open chat's message field, or None in a channel post, which has no field (from UnigramPlusRussianMod)."""
-    box = app.saved_items.get("message box")
-    try:
-        if box and box.location and box.location.width:
-            return box
-        for item in reversed(app.getElements()):
-            if item.role == Role.EDITABLETEXT and item.UIAAutomationId == "TextField":
-                app.saved_items.save("message box", item)
-                return item
-    except Exception:
-        pass
-    return None
 
 
 class Message_list_item(ListItem):
@@ -1460,10 +1466,7 @@ class Message_list_item(ListItem):
         targetButton = next((item for item in reversed(self.children) if item.role == Role.LINK and item.UIAAutomationId == "Thread"), False)
         if targetButton:
             # Save the current message to return focus later
-            self.appModule.last_message_before_comments = self
-            self.appModule.comments_message_index = self.positionInfo["indexInGroup"] if hasattr(self, "positionInfo") and "indexInGroup" in self.positionInfo else None
-            self.appModule.comments_message_text = self.name.split('\n')[0][:100] if self.name else None
-            self.appModule.comments_message_caret_position = self.appModule.get_caret_position() if hasattr(self.appModule, 'get_caret_position') else None
+            _remember_comments_origin(self.appModule, self)
             targetButton.doAction()
         else: 
             # TRANSLATORS: Message spoken when button to open comments is not found
@@ -1491,19 +1494,13 @@ class Message_list_item(ListItem):
             # In selection mode Enter selects or unselects the message, as Space does in Unigram
             self.appModule._toggle_selection(self)
             return
-        # A channel post has no message field: Enter opens its comments instead, as in UnigramPlusRussianMod
-        if _find_message_box(self.appModule) is None:
-            comments = self._comments_button()
-            if comments is not None:
-                self._open_comments(comments)
-                return
+        # A channel post has no message field: Enter opens its comments, as in UnigramPlusRussianMod.
+        # The button itself is the signal, so Enter does not scan the window for a message field first
+        comments = _comments_button_of(self)
+        if comments is not None:
+            _open_comments(self.appModule, comments, self)
+            return
         self.appModule.activate_option_for_menu((icons_from_context_menu["reply"]), "Messages")
-
-    def _comments_button(self):
-        return _comments_button_of(self)
-
-    def _open_comments(self, comments):
-        _open_comments(self.appModule, comments)
 
     def event_stateChange(self):
         pending = self.appModule._selection_toggle
@@ -2062,9 +2059,6 @@ class AppModule(appModuleHandler.AppModule):
         self.app_version = self.productVersion
         # assign hotkeys for the function of reading messages by numbering
         for i in range(10): self.bindGesture("kb:NVDA+control+%d" % i, "reviewRecentMessage")
-        # Fallback: Enter replies even when a message row did not get the Message_list_item class
-        self.bindGesture("kb:enter", "enterReplyFallback")
-        self.bindGesture("kb:numpadEnter", "enterReplyFallback")
         self.last_message_before_comments = None
         self.comments_message_index = None
         self.comments_message_text = None
@@ -2078,47 +2072,6 @@ class AppModule(appModuleHandler.AppModule):
         # Ctrl+R is Unigram's own (ChatView): the recording is followed here to announce it (5.6.0)
         self._voiceRecordingMonitorRunning = True
         self._scheduleVoiceRecordingPoll()
-
-    def _message_object_for(self, obj):
-        """The message at or above the focused object (UnigramPlusRussianMod checks the same three levels)."""
-        for _i in range(4):
-            if obj is None:
-                return None
-            try:
-                if _is_message_row(obj):
-                    return obj
-                obj = obj.parent
-            except Exception:
-                return None
-        return None
-
-    @script(
-        # TRANSLATORS: Input help message for replying to a message
-        description=_("Reply to message"),
-    )
-    def script_enterReplyFallback(self, gesture):
-        """Replies to the focused message when the message row has no Message_list_item class (Unigram 12.8)."""
-        focus = api.getFocusObject()
-        target = self._message_object_for(focus)
-        if target is None:
-            # Not a message: Enter stays Unigram's own key
-            gesture.send()
-            return
-        if self._is_message_selection_mode(target):
-            self._toggle_selection(target)
-            return
-        script = getattr(target, "script_reply_to_message", None)
-        if script is not None:
-            script(gesture)
-            return
-        if _find_message_box(self) is None:
-            comments = _comments_button_of(target)
-            if comments is not None:
-                _open_comments(self, comments)
-                return
-        if not self._start_context_menu_command((icons_from_context_menu["reply"],)):
-            gesture.send()
-
 
     scriptCategory = "Unigram Ultra"
     profile_panel_element = False
@@ -2646,10 +2599,7 @@ class AppModule(appModuleHandler.AppModule):
 
 
     def is_message_object(self, obj):
-        try:
-            if obj.UIAAutomationId == "Message_item": return True
-            else: return False
-        except: return False
+        return _is_message_row(obj)
 
     @script(
         # TRANSLATORS: Input help message for changing voice message playback speed
@@ -4856,7 +4806,11 @@ class AppModule(appModuleHandler.AppModule):
                 # so a shared field on the app module would be overwritten by other list items (e.g. media in a message)
                 obj.sender_message = "received" if keywords[3] in name else "send" if keywords[2] in name else ""
                 obj.end_text = name
-                if obj.sender_message or (parent.role == Role.LISTITEM and parent.location.width > 800):
+                if _is_message_row(obj):
+                    # Unigram 12.8 leaves the row's automation id empty and its name has no sender
+                    # keyword either, so the list structure is the only signal (from PR #3)
+                    clsList.insert(0, Message_list_item)
+                elif obj.sender_message or (parent.role == Role.LISTITEM and parent.location.width > 800):
                     # Unigram 12.10.1+: Saved Messages topic rows also contain "Sent at"; only rows inside
                     # a chat's "Messages" list are messages (from PR #18). None (unreadable) keeps the old behavior.
                     if _has_ancestor_with_automation_id(obj, "Messages") is not False:
@@ -5127,13 +5081,7 @@ class AppModule(appModuleHandler.AppModule):
         elif not list_name and (not self.is_message_object(obj) and parent_id and parent_id != "ChatsList"): return False
         # A single icon was passed as a string, where "in" would be a substring test that "" always passes
         icons = (option,) if isinstance(option, str) else tuple(option)
-        return self._start_context_menu_command(icons)
-
-    def _start_context_menu_command(self, icons):
-        """Opens the context menu and runs the command with the given icon(s), without the focus checks."""
-        if self.execute_context_menu_option:
-            return False
-        pending = {"icons": tuple(icons), "moves": 0, "navigationScheduled": False, "timeoutToken": 0}
+        pending = {"icons": icons, "moves": 0, "navigationScheduled": False, "timeoutToken": 0}
         self.execute_context_menu_option = pending
         self._arm_context_menu_timeout(pending, _CONTEXT_MENU_OPEN_TIMEOUT_MS)
         self.keys["Applications"].send()
