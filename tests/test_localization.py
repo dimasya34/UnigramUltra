@@ -279,9 +279,19 @@ def test_current_release_changelog_comes_from_the_changelog_source():
 
 def test_every_catalog_translates_the_current_release_changelog():
 	for locale_dir in sorted(path for path in LOCALE_DIR.iterdir() if path.is_dir()):
-		entries = _parse_po(locale_dir / "LC_MESSAGES" / "nvda.po")
-		assert entries.get(RELEASE_CHANGELOG), locale_dir.name
-		lines = entries[RELEASE_CHANGELOG].split("\n")
+		catalog_path = locale_dir / "LC_MESSAGES" / "nvda.po"
+		entries = _parse_po(catalog_path)
+		history = _parse_po(catalog_path, obsolete=True)
+		# Catalogs refreshed against the 1.0.1 POT move the 6.0.1beta1 notes to obsolete history.
+		if entries.get(ULTRA_CHANGELOG):
+			ultra_lines = entries[ULTRA_CHANGELOG].split("\n")
+			assert len(ultra_lines) == 4, locale_dir.name
+			assert "Alt+T" in ultra_lines[0], locale_dir.name
+			changelog_601 = entries.get(RELEASE_CHANGELOG) or history.get(RELEASE_CHANGELOG)
+		else:
+			changelog_601 = entries.get(RELEASE_CHANGELOG)
+		assert changelog_601, locale_dir.name
+		lines = changelog_601.split("\n")
 		assert len(lines) == 7, locale_dir.name
 		based, new, shortcuts, fixed, telegram, gone, _translations = lines
 		assert "6.0.0" in based and "5.8.7" in based, locale_dir.name
@@ -300,7 +310,6 @@ def test_every_catalog_translates_the_current_release_changelog():
 		# The 5.8.7 notes stay translated in each catalog's history, as Poedit
 		# keeps them once changelog.py moves on. The Bosnian catalog is new.
 		if locale_dir.name != "bs":
-			history = _parse_po(locale_dir / "LC_MESSAGES" / "nvda.po", obsolete=True)
 			assert history.get(PREVIOUS_RELEASE_CHANGELOG), locale_dir.name
 
 

@@ -3,13 +3,12 @@
 # This file is distributed under the same license as the unigramPlus package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Unigram Ultra 1.0.1\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
-"POT-Creation-Date: 2026-12-01 12:46+0700\n"
-"PO-Revision-Date: 2026-12-01 12:54+0700\n"
+"POT-Creation-Date: 2026-12-04 02:09+0700\n"
+"PO-Revision-Date: 2026-12-12 15:21+0700\n"
 "Last-Translator: nguyenninhhoang <nguyenninhhoang2005@gmail.com>\n"
 "Language-Team: \n"
 "Language: vi\n"
@@ -18,194 +17,194 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.10\n"
 
-#: addon\appModules\cnf.py:12
+#: addon\appModules\cnf.py:13
 msgid "Arabic"
 msgstr "Tiếng Ả Rập"
 
-#: addon\appModules\cnf.py:13
+#: addon\appModules\cnf.py:14
 msgid "Belarusian"
 msgstr "Tiếng Belarus"
 
-#: addon\appModules\cnf.py:14
+#: addon\appModules\cnf.py:15
 msgid "Burmese"
 msgstr "Tiếng Miến Điện"
 
-#: addon\appModules\cnf.py:15
+#: addon\appModules\cnf.py:16
 msgid "Chinese (Simplified)"
 msgstr "Tiếng Trung(giản Thể)"
 
-#: addon\appModules\cnf.py:16
+#: addon\appModules\cnf.py:17
 msgid "Chinese (Traditional)"
 msgstr "Tiếng Trung (Phồn thể)"
 
-#: addon\appModules\cnf.py:17
+#: addon\appModules\cnf.py:18
 msgid "Croatian"
 msgstr "Tiếng Croatia"
 
-#: addon\appModules\cnf.py:18
+#: addon\appModules\cnf.py:19
 msgid "Czech"
 msgstr "Tiếng Séc"
 
-#: addon\appModules\cnf.py:19
+#: addon\appModules\cnf.py:20
 msgid "English"
 msgstr "Tiếng Anh"
 
-#: addon\appModules\cnf.py:20
+#: addon\appModules\cnf.py:21
 msgid "Finnish"
 msgstr "Tiếng Phần Lan"
 
-#: addon\appModules\cnf.py:21
+#: addon\appModules\cnf.py:22
 msgid "French"
 msgstr "Tiếng Pháp"
 
-#: addon\appModules\cnf.py:22
+#: addon\appModules\cnf.py:23
 msgid "German"
 msgstr "Tiếng Đức"
 
-#: addon\appModules\cnf.py:23
+#: addon\appModules\cnf.py:24
 msgid "Italian"
 msgstr "Tiếng Ý"
 
-#: addon\appModules\cnf.py:24
+#: addon\appModules\cnf.py:25
 msgid "Nepali"
 msgstr "Tiếng Nepal"
 
-#: addon\appModules\cnf.py:25
+#: addon\appModules\cnf.py:26
 msgid "Norwegian"
 msgstr "Tiếng Na Uy"
 
-#: addon\appModules\cnf.py:26
+#: addon\appModules\cnf.py:27
 msgid "Persian"
 msgstr "Tiếng Ba Tư"
 
-#: addon\appModules\cnf.py:27
+#: addon\appModules\cnf.py:28
 msgid "Polish"
 msgstr "Tiếng Ba Lan"
 
-#: addon\appModules\cnf.py:28
+#: addon\appModules\cnf.py:29
 msgid "Portuguese (Brazil)"
 msgstr "Tiếng Bồ Đào Nha (Brazil)"
 
-#: addon\appModules\cnf.py:29
+#: addon\appModules\cnf.py:30
 msgid "Portuguese (Portugal)"
 msgstr "Tiếng Bồ Đào Nha (Bồ Đào Nha)"
 
-#: addon\appModules\cnf.py:30
+#: addon\appModules\cnf.py:31
 msgid "Romanian"
 msgstr "Tiếng Rumani"
 
-#: addon\appModules\cnf.py:31
+#: addon\appModules\cnf.py:32
 msgid "Russian"
 msgstr "Tiếng Nga"
 
-#: addon\appModules\cnf.py:32
+#: addon\appModules\cnf.py:33
 msgid "Serbian"
 msgstr "Tiếng Serbia"
 
-#: addon\appModules\cnf.py:33
+#: addon\appModules\cnf.py:34
 msgid "Slovak"
 msgstr "Tiếng Slovak"
 
-#: addon\appModules\cnf.py:34
+#: addon\appModules\cnf.py:35
 msgid "Spanish"
 msgstr "Tiếng Tây Ban Nha"
 
-#: addon\appModules\cnf.py:35
+#: addon\appModules\cnf.py:36
 msgid "Turkish"
 msgstr "Tiếng Thổ Nhĩ Kỳ"
 
-#: addon\appModules\cnf.py:36
+#: addon\appModules\cnf.py:37
 msgid "Ukrainian"
 msgstr "Tiếng Ukraina"
 
-#: addon\appModules\cnf.py:37
+#: addon\appModules\cnf.py:38
 msgid "Vietnamese"
 msgstr "Tiếng việt"
 
-#: addon\appModules\data.py:114
+#: addon\appModules\data.py:120
 msgid "Back"
 msgstr "Quay lại"
 
-#: addon\appModules\data.py:115
+#: addon\appModules\data.py:121
 msgid "Menu"
 msgstr "Trình đơn"
 
-#: addon\appModules\data.py:116
+#: addon\appModules\data.py:122
 msgid "Attach"
 msgstr "Đính kèm"
 
-#: addon\appModules\data.py:117
+#: addon\appModules\data.py:123
 msgid "Edit"
 msgstr "Chỉnh sửa"
 
 #. TRANSLATORS: Label for photo media type
-#: addon\appModules\data.py:118 addon\appModules\unigram.py:1239
-#: addon\appModules\unigram.py:1252
+#: addon\appModules\data.py:124 addon\appModules\unigram.py:1425
+#: addon\appModules\unigram.py:1438
 msgid "Photo"
 msgstr "Ảnh đại diện"
 
 #. TRANSLATORS: Label for image media type
-#: addon\appModules\data.py:119 addon\appModules\unigram.py:4015
+#: addon\appModules\data.py:125 addon\appModules\unigram.py:4456
 msgid "Image"
 msgstr "Hình ảnh"
 
-#: addon\appModules\data.py:120
+#: addon\appModules\data.py:126
 msgid "Invite link"
 msgstr "Liên kết mời"
 
-#: addon\appModules\data.py:121
+#: addon\appModules\data.py:127
 msgid "Choose time"
 msgstr "Chọn thời gian"
 
-#: addon\appModules\data.py:122
+#: addon\appModules\data.py:128
 msgid "Title field"
 msgstr "Trường tiêu đề"
 
-#: addon\appModules\data.py:126
+#: addon\appModules\data.py:132
 msgid "Go to next reaction"
 msgstr "Đi đến phản ứng tiếp theo"
 
-#: addon\appModules\data.py:127
+#: addon\appModules\data.py:133
 msgid "Insert emojis"
 msgstr "Chèn biểu tượng cảm xúc"
 
-#: addon\appModules\data.py:128
+#: addon\appModules\data.py:134
 msgid "Done"
 msgstr "Xong"
 
-#: addon\appModules\data.py:129
+#: addon\appModules\data.py:135
 msgid "Next"
 msgstr "Tiếp"
 
-#: addon\appModules\data.py:130
+#: addon\appModules\data.py:136
 msgid "Merge files"
 msgstr "Hợp nhất tập tin"
 
-#: addon\appModules\data.py:131
+#: addon\appModules\data.py:137
 msgid "Search"
 msgstr "Tìm kiếm"
 
-#: addon\appModules\data.py:132
+#: addon\appModules\data.py:138
 msgid "Delete"
 msgstr "Xóa"
 
-#: addon\appModules\data.py:133
+#: addon\appModules\data.py:139
 msgid "Close"
 msgstr "Đóng"
 
 #. Remove muted text from chat name
-#: addon\appModules\data.py:134 addon\appModules\unigram.py:3688
+#: addon\appModules\data.py:140 addon\appModules\unigram.py:4122
 msgid "Muted"
 msgstr "Đã tắt tiếng"
 
 #. TRANSLATORS: Label for online status in chat list
-#: addon\appModules\data.py:164
+#: addon\appModules\data.py:172
 msgid "online"
 msgstr "trực tuyến"
 
 #. English msgids, so that the catalogs can translate them (6.0.1beta1)
 #. TRANSLATORS: Input help message for moving focus to chat list
-#: addon\appModules\telegramDesctop.py:33 addon\appModules\unigram.py:2528
+#: addon\appModules\telegramDesctop.py:33 addon\appModules\unigram.py:2814
 msgid "Move focus to chat list"
 msgstr "Di chuyển tiêu điểm đến danh sách cuộc trò chuyện"
 
@@ -217,297 +216,291 @@ msgstr "Chuyển tiêu điểm đến danh sách tin nhắn"
 msgid "Move focus to the message edit field"
 msgstr "Chuyển tiêu điểm đến ô soạn tin nhắn"
 
-#: addon\appModules\unigram.py:684 addon\appModules\unigram.py:934
+#: addon\appModules\unigram.py:718 addon\appModules\unigram.py:968
 #, python-format
 msgid "%d percent"
 msgstr "%d phần trăm"
 
-#. Translators: the name of the message edit field while replying to a
-#. message. %s is the open chat's name, or the topic's name in a forum topic.
-#: addon\appModules\unigram.py:807
+#. Translators: the name of the message edit field while replying to a message. %s is the open chat's name, or the topic's name in a forum topic.
+#: addon\appModules\unigram.py:841
 #, python-format
 msgid "Reply to %s"
 msgstr "Trả lời %s"
 
-#: addon\appModules\unigram.py:807
+#: addon\appModules\unigram.py:841
 msgid "Reply"
 msgstr "Trả lời"
 
-#: addon\appModules\unigram.py:808
+#: addon\appModules\unigram.py:842
 msgid "Editing"
 msgstr "Đang chỉnh sửa"
 
-#. Translators: the name of the message edit field. %s is the open chat's
-#. name, or the topic's name in a forum topic.
-#: addon\appModules\unigram.py:811
+#. Translators: the name of the message edit field. %s is the open chat's name, or the topic's name in a forum topic.
+#: addon\appModules\unigram.py:845
 #, python-format
 msgid "Message to %s"
 msgstr "Nhắn tin cho %s"
 
 #. TRANSLATORS: Status message when camera is turned on
-#: addon\appModules\unigram.py:1117 addon\appModules\unigram.py:2944
+#: addon\appModules\unigram.py:1303 addon\appModules\unigram.py:3339
 msgid "Camera on"
 msgstr "Bật camera"
 
 #. TRANSLATORS: Status message when camera is turned off
-#: addon\appModules\unigram.py:1117 addon\appModules\unigram.py:2947
+#: addon\appModules\unigram.py:1303 addon\appModules\unigram.py:3342
 msgid "Camera off"
 msgstr "Tắt camera"
 
-#. TRANSLATORS: Input help message for announcing the original message that
-#. was replied to
-#: addon\appModules\unigram.py:1138
+#. TRANSLATORS: Input help message for announcing the original message that was replied to
+#: addon\appModules\unigram.py:1324
 msgid "Announce the original message, the message that was replied to"
 msgstr "Thông báo tin nhắn gốc, tin nhắn đã được trả lời"
 
 #. TRANSLATORS: Input help message for showing message text in a popup window
-#: addon\appModules\unigram.py:1153
+#: addon\appModules\unigram.py:1339
 msgid "Show message text in popup window"
 msgstr "Hiển thị văn bản tin nhắn trong cửa sổ popup"
 
 #. TRANSLATORS: Title for popup window showing message text
-#: addon\appModules\unigram.py:1159
+#: addon\appModules\unigram.py:1345
 msgid "message text"
 msgstr "tin nhắn văn bản"
 
-#: addon\appModules\unigram.py:1164
+#: addon\appModules\unigram.py:1350
 msgid "Rich message"
 msgstr "Rich message"
 
 #. TRANSLATORS: Message spoken when a message doesn't contain text
 #. TRANSLATORS: Message spoken when message doesn't contain text
-#: addon\appModules\unigram.py:1167 addon\appModules\unigram.py:2975
+#: addon\appModules\unigram.py:1353 addon\appModules\unigram.py:3370
 msgid "This message does not contain text"
 msgstr "Tin nhắn này không chứa văn bản"
 
 #. TRANSLATORS: Input help message for opening comments
-#: addon\appModules\unigram.py:1173
+#: addon\appModules\unigram.py:1359
 msgid "Open comments"
 msgstr "Mở bình luận"
 
 #. TRANSLATORS: Message spoken when button to open comments is not found
-#: addon\appModules\unigram.py:1187
+#: addon\appModules\unigram.py:1373
 msgid "Button to open comments not found"
 msgstr "Không tìm thấy nút để mở bình luận."
 
 #. TRANSLATORS: Input help message for editing a message
-#: addon\appModules\unigram.py:1191
+#: addon\appModules\unigram.py:1377
 msgid "Edit message"
 msgstr "Chỉnh sửa tin nhắn"
 
 #. TRANSLATORS: Input help message for replying to a message
-#: addon\appModules\unigram.py:1203
+#: addon\appModules\unigram.py:1389
 msgid "Reply to message"
 msgstr "Trả lời đến tin nhắn"
 
 #. TRANSLATORS: Label for video media type
-#: addon\appModules\unigram.py:1241 addon\appModules\unigram.py:1252
-#: addon\appModules\unigram.py:3285
+#: addon\appModules\unigram.py:1427 addon\appModules\unigram.py:1438
+#: addon\appModules\unigram.py:3712
 msgid "Video"
 msgstr "Video"
 
 #. TRANSLATORS: Generic label for media without specific type
-#: addon\appModules\unigram.py:1254
+#: addon\appModules\unigram.py:1440
 msgid "Media"
 msgstr "Phương tiện"
 
 #. TRANSLATORS: Input help message for announcing message time and reactions
-#: addon\appModules\unigram.py:1274
+#: addon\appModules\unigram.py:1460
 msgid ""
 "Announces the time a message was sent or received, as well as a list of "
 "reactions. Double-clicking toggles the announcement mode for this "
 "information."
 msgstr ""
-"Thông báo thời gian tin nhắn được gửi hoặc nhận, cũng như danh sách các phản"
-" ứng. Nhấp đúp chuột sẽ bật/tắt chế độ thông báo cho thông tin này."
+"Thông báo thời gian tin nhắn được gửi hoặc nhận, cũng như danh sách các phản "
+"ứng. Nhấp đúp chuột sẽ bật/tắt chế độ thông báo cho thông tin này."
 
-#. TRANSLATORS: Message spoken when announcement of message time and reactions
-#. is enabled
-#: addon\appModules\unigram.py:1284
+#. TRANSLATORS: Message spoken when announcement of message time and reactions is enabled
+#: addon\appModules\unigram.py:1470
 msgid "Announcement of message time and reactions is enabled."
 msgstr ""
 "Chức năng hiển thị thời gian gửi/nhận tin nhắn và danh sách biểu tượng cảm "
 "xúc đã cài đặt được bật."
 
-#. TRANSLATORS: Message spoken when announcement of message time and reactions
-#. is disabled
-#: addon\appModules\unigram.py:1287
+#. TRANSLATORS: Message spoken when announcement of message time and reactions is disabled
+#: addon\appModules\unigram.py:1473
 msgid "Announcement of message time and reactions is disabled."
 msgstr ""
 "Chức năng hiển thị thời gian gửi/nhận tin nhắn và danh sách biểu tượng cảm "
 "xúc đã cài đặt đã tắt."
 
-#: addon\appModules\unigram.py:1714
+#: addon\appModules\unigram.py:1903
 msgid "No more chats with unread mentions in this direction"
 msgstr ""
 "Sẽ không còn cuộc trò chuyện nào với những tin nhắn chưa đọc theo kiểu này "
 "nữa"
 
-#: addon\appModules\unigram.py:1719
+#: addon\appModules\unigram.py:1908
 msgid "Move to the next or previous chat with unread mentions"
 msgstr ""
 "Di chuyển đến cuộc trò chuyện có nhắc đến chưa đọc tiếp theo hoặc trước đó"
 
 #. TRANSLATORS: Input help message for changing voice message playback speed
-#: addon\appModules\unigram.py:2311
+#: addon\appModules\unigram.py:2502
 msgid "Increase/decrease the playback speed of voice messages"
 msgstr "Tăng/giảm tốc độ phát tin nhắn thoại"
 
 #. TRANSLATORS: Message spoken when nothing is playing
-#: addon\appModules\unigram.py:2323 addon\appModules\unigram.py:2360
-#: addon\appModules\unigram.py:2375 addon\appModules\unigram.py:4754
+#: addon\appModules\unigram.py:2514 addon\appModules\unigram.py:2551
+#: addon\appModules\unigram.py:2566 addon\appModules\unigram.py:5251
 msgid "Nothing is playing right now"
 msgstr "Hiện không có gì đang phát"
 
 #. TRANSLATORS: Input help message for closing audio player
-#: addon\appModules\unigram.py:2347
+#: addon\appModules\unigram.py:2538
 msgid "Close audio player"
 msgstr "Đóng trình phát âm thanh"
 
 #. TRANSLATORS: Message spoken when audio player is closed
-#: addon\appModules\unigram.py:2357
+#: addon\appModules\unigram.py:2548
 msgid "The audio player has been closed"
 msgstr "Trình phát âm thanh đã được đóng"
 
 #. TRANSLATORS: Input help message for pausing voice messages
-#: addon\appModules\unigram.py:2364
+#: addon\appModules\unigram.py:2555
 msgid "Play/pause the voice message currently playing"
 msgstr "Phát/tạm dừng tin nhắn thoại đang phát"
 
-#. TRANSLATORS: Message spoken when chat list is not found
-#: addon\appModules\unigram.py:2548
-msgid "Chat list not found"
-msgstr "Không tìm thấy danh sách cuộc trò chuyện"
-
 #. TRANSLATORS: Message spoken when chat list is empty
-#: addon\appModules\unigram.py:2558
+#: addon\appModules\unigram.py:2804 addon\appModules\unigram.py:2849
 msgid "Chat list is empty"
 msgstr "Danh sách cuộc trò chuyện trống"
 
+#. TRANSLATORS: Message spoken when chat list is not found
+#: addon\appModules\unigram.py:2810 addon\appModules\unigram.py:2839
+msgid "Chat list not found"
+msgstr "Không tìm thấy danh sách cuộc trò chuyện"
+
 #. TRANSLATORS: Input help message for moving focus to last message
-#: addon\appModules\unigram.py:2563
+#: addon\appModules\unigram.py:2854
 msgid "Move focus to the last message in an open chat"
 msgstr ""
 "Di chuyển tiêu điểm đến tin nhắn cuối cùng trong cuộc trò chuyện đang mở"
 
 #. TRANSLATORS: Message spoken when chat is empty
-#: addon\appModules\unigram.py:2582 addon\appModules\unigram.py:2758
-#: addon\appModules\unigram.py:3757 addon\appModules\unigram.py:3771
+#: addon\appModules\unigram.py:2873 addon\appModules\unigram.py:3144
+#: addon\appModules\unigram.py:4191 addon\appModules\unigram.py:4205
 msgid "This chat is empty"
 msgstr "Cuộc trò chuyện này trống"
 
 #. TRANSLATORS: Message spoken when no open chat is found
-#: addon\appModules\unigram.py:2597 addon\appModules\unigram.py:2742
-#: addon\appModules\unigram.py:2755 addon\appModules\unigram.py:3133
-#: addon\appModules\unigram.py:3752
+#: addon\appModules\unigram.py:2888 addon\appModules\unigram.py:3128
+#: addon\appModules\unigram.py:3141 addon\appModules\unigram.py:3557
+#: addon\appModules\unigram.py:4186
 msgid "No open chat"
 msgstr "Không có cuộc trò chuyện nào đang mở"
 
-#. TRANSLATORS: Input help message for moving focus to chat folders list
-#: addon\appModules\unigram.py:2608
-msgid "Move focus to list of chat folders"
-msgstr "Di chuyển tiêu điểm đến danh sách thư mục trò chuyện"
-
 #. TRANSLATORS: Message spoken when chat folder list is not found
-#: addon\appModules\unigram.py:2620 addon\appModules\unigram.py:2630
-#: addon\appModules\unigram.py:2633
+#: addon\appModules\unigram.py:2922 addon\appModules\unigram.py:2938
 msgid "Chat folder list not found"
 msgstr "Không tìm thấy danh sách thư mục trò chuyện"
 
+#. TRANSLATORS: Input help message for moving focus to chat folders list
+#: addon\appModules\unigram.py:2926
+msgid "Move focus to list of chat folders"
+msgstr "Di chuyển tiêu điểm đến danh sách thư mục trò chuyện"
+
 #. TRANSLATORS: Input help message for moving focus to threads list
-#: addon\appModules\unigram.py:2671
+#: addon\appModules\unigram.py:2976
 msgid "Move focus to the list of group threads"
 msgstr "Di chuyển tiêu điểm đến danh sách chủ đề nhóm"
 
 #. TRANSLATORS: Message spoken when no list with threads is found
-#: addon\appModules\unigram.py:2679
+#: addon\appModules\unigram.py:2984
 msgid "No list with threads was found"
 msgstr "Không tìm thấy danh sách chủ đề nào"
 
 #. TRANSLATORS: Input help message for moving focus to open profile
-#: addon\appModules\unigram.py:2702
+#: addon\appModules\unigram.py:3007
 msgid "Move focus to open profile"
 msgstr "Di chuyển tiêu điểm đến hồ sơ đang mở"
 
 #. TRANSLATORS: Message spoken when there is no open profile
-#: addon\appModules\unigram.py:2710
+#: addon\appModules\unigram.py:3015
 msgid "There is no open profile"
 msgstr "Không có hồ sơ nào đang mở"
 
 #. TRANSLATORS: Input help message for announcing profile name and status
-#: addon\appModules\unigram.py:2714
+#: addon\appModules\unigram.py:3058
 msgid "Announce the name and status of an open chat"
 msgstr "Thông báo tên và trạng thái của cuộc trò chuyện đang mở"
 
 #. TRANSLATORS: Message spoken when chat activity tracking is enabled
-#: addon\appModules\unigram.py:2721
+#: addon\appModules\unigram.py:3065
 msgid "Chat activity tracking is enabled"
 msgstr "Đã bật theo dõi hoạt động trò chuyện"
 
 #. TRANSLATORS: Message spoken when chat activity tracking is disabled
-#: addon\appModules\unigram.py:2724
+#: addon\appModules\unigram.py:3068
 msgid "Chat activity tracking is disabled"
 msgstr "Đã tắt theo dõi hoạt động trò chuyện"
 
 #. TRANSLATORS: Input help message for moving focus to unread messages label
-#: addon\appModules\unigram.py:2746
+#: addon\appModules\unigram.py:3132
 msgid "Move focus to 'unread messages' label"
 msgstr "Di chuyển tiêu điểm đến nhãn \"tin nhắn chưa đọc\""
 
 #. TRANSLATORS: Message spoken when there are no unread messages in chat
-#: addon\appModules\unigram.py:2770
+#: addon\appModules\unigram.py:3156
 msgid "There are no unread messages in this chat"
 msgstr "Không có tin nhắn chưa đọc nào trong cuộc trò chuyện này"
 
 #. TRANSLATORS: Input help message for making calls
-#: addon\appModules\unigram.py:2774
+#: addon\appModules\unigram.py:3160
 msgid "Call if it's a contact, or enter a voice chat if it's a group"
 msgstr "Gọi điện nếu là liên hệ, hoặc tham gia trò chuyện thoại nếu là nhóm"
 
 #. TRANSLATORS: Message spoken when call is unavailable
-#: addon\appModules\unigram.py:2783
+#: addon\appModules\unigram.py:3178
 msgid "Call unavailable"
 msgstr "Không thể gọi điện"
 
 #. TRANSLATORS: Input help message for making video calls
-#: addon\appModules\unigram.py:2787
+#: addon\appModules\unigram.py:3182
 msgid "Press the video call button"
 msgstr "Nhấn nút gọi video"
 
 #. TRANSLATORS: Message spoken when video call is not available
-#: addon\appModules\unigram.py:2795
+#: addon\appModules\unigram.py:3190
 msgid "Video call not available"
 msgstr "Không thể gọi video"
 
 #. TRANSLATORS: Input help message for opening instant view
-#: addon\appModules\unigram.py:2799
+#: addon\appModules\unigram.py:3194
 msgid "Press \"Instant view\" button, if it is included in the current message"
 msgstr "Nhấn nút \"Xem nhanh\" nếu tin nhắn hiện tại có chứa nút này"
 
 #. TRANSLATORS: Message spoken when button is not found
 #. No open chat, or the message field has text and Unigram shows Send instead.
 #. TRANSLATORS: Message spoken when button is not found
-#: addon\appModules\unigram.py:2814 addon\appModules\unigram.py:2917
-#: addon\appModules\unigram.py:2951 addon\appModules\unigram.py:3009
-#: addon\appModules\unigram.py:3046 addon\appModules\unigram.py:3058
-#: addon\appModules\unigram.py:3155 addon\appModules\unigram.py:3179
-#: addon\appModules\unigram.py:4858 addon\appModules\unigram.py:5013
-#: addon\appModules\unigram.py:5030 addon\appModules\unigram.py:5046
+#: addon\appModules\unigram.py:3209 addon\appModules\unigram.py:3312
+#: addon\appModules\unigram.py:3346 addon\appModules\unigram.py:3404
+#: addon\appModules\unigram.py:3441 addon\appModules\unigram.py:3453
+#: addon\appModules\unigram.py:3582 addon\appModules\unigram.py:3606
+#: addon\appModules\unigram.py:5345 addon\appModules\unigram.py:5507
+#: addon\appModules\unigram.py:5524 addon\appModules\unigram.py:5540
 msgid "Button not found"
 msgstr "Không tìm thấy nút"
 
 #. TRANSLATORS: Input help message for muting/unmuting microphone
-#: addon\appModules\unigram.py:2892
+#: addon\appModules\unigram.py:3287
 msgid "Press \"Mute/unmute microphone\" button"
 msgstr "Nhấn nút \"Tắt/bật tiếng micro\""
 
 #. TRANSLATORS: Input help message for enabling/disabling camera
-#: addon\appModules\unigram.py:2921
+#: addon\appModules\unigram.py:3316
 msgid "Press \"Enable/disable camera\" button"
 msgstr "Nhấn nút \"Bật/tắt camera\""
 
 #. TRANSLATORS: Input help message for copying messages or links
-#: addon\appModules\unigram.py:2956
+#: addon\appModules\unigram.py:3351
 msgid ""
 "Copy the message if it contains text. If the focus is on a link, the link "
 "will be copied"
@@ -516,400 +509,371 @@ msgstr ""
 "kết, liên kết đó sẽ được sao chép"
 
 #. TRANSLATORS: Message spoken when link is copied
-#: addon\appModules\unigram.py:2967
+#: addon\appModules\unigram.py:3362
 msgid "Link copied"
 msgstr "Đã sao chép liên kết"
 
 #. TRANSLATORS: Message spoken when message is copied
-#: addon\appModules\unigram.py:2981
+#: addon\appModules\unigram.py:3376
 msgid "Message copied"
 msgstr "Đã sao chép tin nhắn"
 
 #. TRANSLATORS: Input help message for copying messages with formatting
-#: addon\appModules\unigram.py:2990
+#: addon\appModules\unigram.py:3385
 msgid "Copy messages with formatting preserved"
 msgstr "Sao chép tin nhắn và giữ nguyên định dạng"
 
 #. TRANSLATORS: Input help message for opening more options
-#: addon\appModules\unigram.py:3000
-msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
+#: addon\appModules\unigram.py:3395
+msgid ""
+"Press \"More Options\" button in an open chat, voice chat, or call window"
 msgstr ""
 "Nhấn nút \"Thêm tùy chọn\" trong cuộc trò chuyện đang mở, trò chuyện thoại "
 "hoặc cửa sổ cuộc gọi"
 
 #. TRANSLATORS: Input help message for moving focus to message input field
-#: addon\appModules\unigram.py:3013
+#: addon\appModules\unigram.py:3408
 msgid ""
-"Move the focus to the edit field. If the focus is already in the edit field,"
-" then after pressing the hotkey, it will move to where it was before"
+"Move the focus to the edit field. If the focus is already in the edit field, "
+"then after pressing the hotkey, it will move to where it was before"
 msgstr ""
 "Di chuyển tiêu điểm đến ô soạn thảo. Nếu tiêu điểm đã ở trong ô soạn thảo, "
 "sau khi nhấn phím tắt, tiêu điểm sẽ quay lại vị trí trước đó"
 
 #. TRANSLATORS: Message spoken when message input field is not found
-#: addon\appModules\unigram.py:3034
+#: addon\appModules\unigram.py:3429
 msgid "Message input field not found"
 msgstr "Không tìm thấy ô nhập tin nhắn"
 
 #. TRANSLATORS: Input help message for attaching files
-#: addon\appModules\unigram.py:3038
+#: addon\appModules\unigram.py:3433
 msgid "Press \"Attach file\" button"
 msgstr "Nhấn nút \"Đính kèm tệp\""
 
 #. TRANSLATORS: Input help message for starting new conversation
-#: addon\appModules\unigram.py:3050
+#: addon\appModules\unigram.py:3445
 msgid "Press \"New conversation\" button"
 msgstr "Nhấn nút \"Cuộc trò chuyện mới\""
 
-#. TRANSLATORS: Input help message for opening navigation menu
-#: addon\appModules\unigram.py:3062
-msgid "Open navigation menu"
-msgstr "Mở menu điều hướng"
-
 #. TRANSLATORS: Message spoken when navigation menu is not available
-#: addon\appModules\unigram.py:3073
+#: addon\appModules\unigram.py:3470 addon\appModules\unigram.py:3494
 msgid "Navigation menu not available"
 msgstr "Không có menu điều hướng"
 
+#. TRANSLATORS: Input help message for opening navigation menu
+#: addon\appModules\unigram.py:3474
+msgid "Open navigation menu"
+msgstr "Mở menu điều hướng"
+
 #. Open Unigram settings
-#: addon\appModules\unigram.py:3076
+#: addon\appModules\unigram.py:3497
 msgid "Open Unigram settings"
 msgstr "Mở cài đặt Unigram"
 
-#: addon\appModules\unigram.py:3091
+#: addon\appModules\unigram.py:3512
 msgid "Settings not available"
 msgstr "Không có cài đặt"
 
 #. TRANSLATORS: Input help message for opening current chat profile
-#: addon\appModules\unigram.py:3117
+#: addon\appModules\unigram.py:3538
 msgid "Open current chat profile"
 msgstr "Mở hồ sơ của cuộc trò chuyện hiện tại"
 
-#. Ctrl+R is not handled here: Unigram's ChatView starts and sends a recording
-#. on
-#. Ctrl+R itself (btnVoiceMessage.ToggleRecording), while the record button
-#. has no
-#. Toggle or Invoke pattern, so pressing it from here raised
-#. NotImplementedError and
-#. nothing was recorded. The recording is followed in the background instead
-#. (5.6.0).
+#. TRANSLATORS: Message spoken when the current chat profile is opened
+#: addon\appModules\unigram.py:3554
+msgid "Profile opened"
+msgstr "Đã mở hồ sơ"
+
+#. Ctrl+R is not handled here: Unigram's ChatView starts and sends a recording on
+#. Ctrl+R itself (btnVoiceMessage.ToggleRecording), while the record button has no
+#. Toggle or Invoke pattern, so pressing it from here raised NotImplementedError and
+#. nothing was recorded. The recording is followed in the background instead (5.6.0).
+#. Ctrl+D (btnVoiceMessage.Cancel) and Ctrl+P (pause a locked recording) are left to
+#. ChatView as well, as in 5.8.7: 6.0.0's Ctrl+D also canceled a reply or an edit,
+#. which Unigram's Escape does, and a quick second press changed a setting instead.
 #. Switch the record button between voice and video messages
-#: addon\appModules\unigram.py:3140
+#: addon\appModules\unigram.py:3567
 msgid "Switch between recording voice and video messages"
 msgstr "Chuyển đổi giữa ghi tin nhắn thoại và tin nhắn video"
 
-#: addon\appModules\unigram.py:3158 addon\appModules\unigram.py:4093
+#: addon\appModules\unigram.py:3585 addon\appModules\unigram.py:4534
 msgid "Recording a video message"
 msgstr "Đang ghi tin nhắn video"
 
-#: addon\appModules\unigram.py:3158 addon\appModules\unigram.py:4093
+#: addon\appModules\unigram.py:3585 addon\appModules\unigram.py:4534
 msgid "Recording a voice message"
 msgstr "Đang ghi tin nhắn thoại"
 
-#: addon\appModules\unigram.py:3265
+#: addon\appModules\unigram.py:3692
 msgid "Record sent"
 msgstr "Đã gửi bản ghi âm"
 
-#: addon\appModules\unigram.py:3285
+#: addon\appModules\unigram.py:3712
 msgid "Audio"
 msgstr "Âm thanh"
 
-#. TRANSLATORS: Message spoken when voice recording notifications are set to
-#. text
-#: addon\appModules\unigram.py:3493
-msgid "Voice recording notifications set to text"
-msgstr "Thông báo ghi âm giọng nói được đặt thành văn bản"
-
-#. TRANSLATORS: Message spoken when voice recording notifications are set to
-#. sounds
-#: addon\appModules\unigram.py:3497
-msgid "Voice recording notifications set to sounds"
-msgstr "Thông báo ghi âm giọng nói được đặt thành âm thanh"
-
-#. TRANSLATORS: Message spoken when voice message recording has standard
-#. behavior
-#: addon\appModules\unigram.py:3501
-msgid "Recording voice messages has standard behavior"
-msgstr "Việc ghi âm tin nhắn thoại có quy trình tiêu chuẩn"
-
-#. TRANSLATORS: Message spoken when reply is canceled
-#: addon\appModules\unigram.py:3513
-msgid "Reply canceled"
-msgstr "Phản hồi đã bị hủy"
-
-#. TRANSLATORS: Message spoken when edit is canceled
-#: addon\appModules\unigram.py:3516
-msgid "Edit canceled"
-msgstr "Chỉnh sửa đã bị hủy"
-
 #. TRANSLATORS: Label for answer options in surveys
-#: addon\appModules\unigram.py:3559
+#: addon\appModules\unigram.py:3965
 msgid "Answer options"
 msgstr "Các phương án trả lời"
 
 #. TRANSLATORS: Label for sender when message is sent by user
-#: addon\appModules\unigram.py:3595
+#: addon\appModules\unigram.py:4028
 msgid "You"
 msgstr "Bạn"
 
 #. Not twice when the same message is announced again (5.6.3)
 #. TRANSLATORS: Label for selected message
-#: addon\appModules\unigram.py:3643 addon\appModules\unigram.py:3645
-#: addon\appModules\unigram.py:3969 addon\appModules\unigram.py:3971
+#: addon\appModules\unigram.py:4076 addon\appModules\unigram.py:4078
+#: addon\appModules\unigram.py:4409 addon\appModules\unigram.py:4411
 msgid "Selected"
 msgstr "Đã chọn"
 
 #. Remove premium text from chat name
-#: addon\appModules\unigram.py:3678
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:351
+#: addon\appModules\unigram.py:4112
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:360
 msgid "Premium account"
 msgstr "Tài khoản Premium"
 
 #. Remove verified text from chat name
-#: addon\appModules\unigram.py:3683
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:352
+#: addon\appModules\unigram.py:4117
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:361
 msgid "Verified account"
 msgstr "Tài khoản đã xác minh"
 
 #. Remove pinned text first to avoid duplicates
 #. Remove pinned text if setting is disabled
-#: addon\appModules\unigram.py:3696 addon\appModules\unigram.py:3702
-#: addon\appModules\unigram.py:3704 addon\appModules\unigram.py:3707
+#: addon\appModules\unigram.py:4130 addon\appModules\unigram.py:4136
+#: addon\appModules\unigram.py:4138 addon\appModules\unigram.py:4141
 msgid "Pinned"
 msgstr "Đã ghim"
 
 #. TRANSLATORS: Input help message for toggling progress bar announcements
-#: addon\appModules\unigram.py:3723
+#: addon\appModules\unigram.py:4157
 msgid "Toggle progress bar announcements"
 msgstr "Bật/tắt thông báo thanh tiến trình"
 
 #. TRANSLATORS: Message spoken when only file transfer progress is announced
-#: addon\appModules\unigram.py:3733
+#: addon\appModules\unigram.py:4167
 msgid "Announce progress bars only during upload and download"
 msgstr "Chỉ thông báo thanh tiến trình khi tải lên và tải xuống"
 
 #. TRANSLATORS: Message spoken when all progress bars are announced
-#: addon\appModules\unigram.py:3738
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:304
+#: addon\appModules\unigram.py:4172
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:313
 msgid "Announce all progress bars"
 msgstr "Thông báo tất cả các thanh tiến trình"
 
 #. TRANSLATORS: Message spoken when no progress bars are announced
-#: addon\appModules\unigram.py:3743
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:305
+#: addon\appModules\unigram.py:4177
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:314
 msgid "Do not announce any progress bars"
 msgstr "Không thông báo bất kỳ thanh tiến trình nào"
 
 #. TRANSLATORS: Button label for repeat in scheduled messages dialog
-#: addon\appModules\unigram.py:3921
+#: addon\appModules\unigram.py:4357
 msgid "Repeat"
 msgstr "Lặp lại"
 
 #. TRANSLATORS: Label for duration of media file
-#: addon\appModules\unigram.py:4058
+#: addon\appModules\unigram.py:4499
 msgid "Duration"
 msgstr "Thời lượng"
 
 #. TRANSLATORS: Label for size of media file
-#: addon\appModules\unigram.py:4061
+#: addon\appModules\unigram.py:4502
 msgid "Size"
 msgstr "Kích thước"
 
 #. TRANSLATORS: Button label for enabling video
-#: addon\appModules\unigram.py:4075
+#: addon\appModules\unigram.py:4516
 msgid "Enable video"
 msgstr "Bật video"
 
 #. TRANSLATORS: Button label for disabling video
-#: addon\appModules\unigram.py:4078
+#: addon\appModules\unigram.py:4519
 msgid "Disable video"
 msgstr "Tắt video"
 
-#: addon\appModules\unigram.py:4090
+#: addon\appModules\unigram.py:4531
 msgid "Recording a video message, elapsed time"
 msgstr "Đang ghi tin nhắn video, thời gian đã trôi qua"
 
-#: addon\appModules\unigram.py:4090
+#: addon\appModules\unigram.py:4531
 msgid "Recording a voice message, elapsed time"
 msgstr "Đang ghi tin nhắn thoại, thời gian đã trôi qua"
 
-#: addon\appModules\unigram.py:4095
+#: addon\appModules\unigram.py:4536
 msgid "Record a video message"
 msgstr "Ghi tin nhắn video"
 
-#: addon\appModules\unigram.py:4095
+#: addon\appModules\unigram.py:4536
 msgid "Record a voice message"
 msgstr "Ghi tin nhắn thoại"
 
 #. TRANSLATORS: Input help message for deleting messages or chats
-#: addon\appModules\unigram.py:4347
+#: addon\appModules\unigram.py:4796
 msgid "Delete a message or chat"
 msgstr "Xóa tin nhắn hoặc cuộc trò chuyện"
 
 #. TRANSLATORS: Input help message for deleting messages from both sides
-#: addon\appModules\unigram.py:4355
+#: addon\appModules\unigram.py:4804
 msgid "Delete message or chat from both sides"
 msgstr "Xóa tin nhắn hoặc cuộc trò chuyện ở cả hai phía"
 
 #. TRANSLATORS: Input help message for switching to selection mode
-#: addon\appModules\unigram.py:4364
+#: addon\appModules\unigram.py:4813
 msgid "Switch to selection mode"
 msgstr "Chuyển sang chế độ chọn"
 
 #. TRANSLATORS: Input help message for forwarding messages
-#: addon\appModules\unigram.py:4387
+#: addon\appModules\unigram.py:4836
 msgid "Forward message"
 msgstr "Chuyển tiếp tin nhắn"
 
 #. TRANSLATORS: Input help message for marking chats as read
-#: addon\appModules\unigram.py:4395
+#: addon\appModules\unigram.py:4844
 msgid "Mark a chat as read"
 msgstr "Đánh dấu cuộc trò chuyện là đã đọc"
 
 #. TRANSLATORS: Input help message for saving files
-#: addon\appModules\unigram.py:4403
+#: addon\appModules\unigram.py:4852
 msgid "Saves file"
 msgstr "Lưu tệp"
 
 #. TRANSLATORS: Input help message for pinning messages or chats
-#: addon\appModules\unigram.py:4506
+#: addon\appModules\unigram.py:4955
 msgid "Pin a message or chat"
 msgstr "Ghim tin nhắn hoặc cuộc trò chuyện"
 
+#. TRANSLATORS: Message spoken when an open chat profile is closed
+#: addon\appModules\unigram.py:5094
+msgid "Profile closed"
+msgstr "Đã đóng hồ sơ"
+
 #. TRANSLATORS: Message spoken when message is deleted on both sides
-#: addon\appModules\unigram.py:4623
+#: addon\appModules\unigram.py:5120
 msgid "Message deleted on both sides"
 msgstr "Tin nhắn đã bị xóa ở cả hai phía"
 
 #. TRANSLATORS: Message spoken when message is deleted
-#: addon\appModules\unigram.py:4626
+#: addon\appModules\unigram.py:5123
 msgid "Message deleted"
 msgstr "Tin nhắn đã bị xóa"
 
 #. TRANSLATORS: Message spoken when user leaves a group
-#: addon\appModules\unigram.py:4631
+#: addon\appModules\unigram.py:5128
 msgid "You left the group"
 msgstr "Bạn đã rời khỏi nhóm"
 
 #. TRANSLATORS: Message spoken when user leaves a channel
-#: addon\appModules\unigram.py:4634
+#: addon\appModules\unigram.py:5131
 msgid "You left the channel"
 msgstr "Bạn đã rời khỏi kênh"
 
 #. TRANSLATORS: Message spoken when bot is removed and blocked
-#: addon\appModules\unigram.py:4637
+#: addon\appModules\unigram.py:5134
 msgid "Bot removed and blocked"
 msgstr "Đã xóa và chặn bot"
 
 #. TRANSLATORS: Message spoken when bot is removed
-#: addon\appModules\unigram.py:4640
+#: addon\appModules\unigram.py:5137
 msgid "Bot removed"
 msgstr "Đã xóa bot"
 
 #. TRANSLATORS: Message spoken when chat is deleted on both sides
-#: addon\appModules\unigram.py:4643
+#: addon\appModules\unigram.py:5140
 msgid "Chat deleted on both sides"
 msgstr "Cuộc trò chuyện đã bị xóa ở cả hai phía"
 
 #. TRANSLATORS: Message spoken when chat is deleted
-#: addon\appModules\unigram.py:4646
+#: addon\appModules\unigram.py:5143
 msgid "Chat deleted"
 msgstr "Cuộc trò chuyện đã bị xóa"
 
 #. TRANSLATORS: Input help message for copying broadcast data
-#: addon\appModules\unigram.py:4696
+#: addon\appModules\unigram.py:5193
 msgid "Copy data for broadcasting to the clipboard"
 msgstr "Sao chép dữ liệu để phát sóng vào bảng nhớ tạm"
 
 #. TRANSLATORS: Message spoken when broadcast window is not found
-#: addon\appModules\unigram.py:4703 addon\appModules\unigram.py:4708
-#: addon\appModules\unigram.py:4714
+#: addon\appModules\unigram.py:5200 addon\appModules\unigram.py:5205
+#: addon\appModules\unigram.py:5211
 msgid "Broadcast window not found"
 msgstr "Không tìm thấy cửa sổ phát sóng"
 
 #. TRANSLATORS: Message template for copying URL and key to clipboard
-#: addon\appModules\unigram.py:4719
+#: addon\appModules\unigram.py:5216
 msgid "%url and %key copied to clipboard"
 msgstr "%url và %key đã được sao chép vào bảng nhớ tạm"
 
 #. TRANSLATORS: Input help message for fast forwarding voice messages
-#: addon\appModules\unigram.py:4763
+#: addon\appModules\unigram.py:5266
 msgid "Fast forward a voice message"
 msgstr "Tua nhanh tin nhắn thoại"
 
 #. TRANSLATORS: Input help message for rewinding voice messages
-#: addon\appModules\unigram.py:4771
+#: addon\appModules\unigram.py:5274
 msgid "Rewind voice message"
 msgstr "Tua lại tin nhắn thoại"
 
-#. TRANSLATORS: Input help message for rewinding voice messages
-#: addon\appModules\unigram.py:4779
-msgid "Rewinds voice message"
-msgstr "Tua lại tin nhắn thoại"
-
-#. TRANSLATORS: Input help message for fast forwarding voice messages
-#: addon\appModules\unigram.py:4787
-msgid "Fast forwards voice message"
-msgstr "Tua nhanh tin nhắn thoại"
-
 #. TRANSLATORS: Label for correct answer in surveys
 #. This is necessary for this phrase to appear in the translation dictionary
-#: addon\appModules\unigram.py:4800 addon\appModules\unigram.py:4801
+#: addon\appModules\unigram.py:5287 addon\appModules\unigram.py:5288
 msgid "Right answer"
 msgstr "Câu trả lời đúng"
 
 #. TRANSLATORS: Input help message for converting voice messages to text
-#: addon\appModules\unigram.py:4836
+#: addon\appModules\unigram.py:5323
 msgid "Convert voice message to text"
 msgstr "Chuyển đổi tin nhắn thoại thành văn bản"
 
 #. TRANSLATORS: Message spoken when voice message is already converted to text
-#: addon\appModules\unigram.py:4846
+#: addon\appModules\unigram.py:5333
 msgid "This voice message is already converted to text"
 msgstr "Tin nhắn thoại này đã được chuyển đổi thành văn bản"
 
 #. TRANSLATORS: Message spoken when voice message conversion is in process
-#: addon\appModules\unigram.py:4849
+#: addon\appModules\unigram.py:5336
 msgid "Converting this voice message is already in process"
 msgstr "Việc chuyển đổi tin nhắn thoại này đang được thực hiện"
 
 #. TRANSLATORS: Input help message for toggling automatic message reading
-#: addon\appModules\unigram.py:4863
+#: addon\appModules\unigram.py:5350
 msgid "Enable automatic reading of new messages in the current chat"
 msgstr "Bật đọc tự động tin nhắn mới trong cuộc trò chuyện hiện tại"
 
 #. TRANSLATORS: Message spoken when automatic reading of messages is enabled
-#: addon\appModules\unigram.py:4869
+#: addon\appModules\unigram.py:5356
 msgid "Automatic reading of messages is enabled"
 msgstr "Đã bật đọc tin nhắn tự động"
 
-#. TRANSLATORS: Message spoken when automatic reading of new messages is
-#. disabled
-#: addon\appModules\unigram.py:4872
+#. TRANSLATORS: Message spoken when automatic reading of new messages is disabled
+#: addon\appModules\unigram.py:5359
 msgid "Automatic reading of new messages is disabled"
 msgstr "Đã tắt đọc tin nhắn mới tự động"
 
-#: addon\appModules\unigram.py:4876
+#: addon\appModules\unigram.py:5363
 msgid ""
 "Toggle whether message headers are announced before or after the message "
 "content"
 msgstr ""
 "Bật/tắt việc thông báo tiêu đề tin nhắn trước hoặc sau nội dung tin nhắn"
 
-#: addon\appModules\unigram.py:4883
+#: addon\appModules\unigram.py:5370
 msgid "Message headers will be announced after the message content"
 msgstr "Tiêu đề tin nhắn sẽ được thông báo sau nội dung tin nhắn"
 
-#: addon\appModules\unigram.py:4885
+#: addon\appModules\unigram.py:5372
 msgid "Message headers will be announced before the message content"
 msgstr "Tiêu đề tin nhắn sẽ được thông báo trước nội dung tin nhắn"
 
-#: addon\appModules\unigram.py:4890
+#: addon\appModules\unigram.py:5377
 msgid ""
 "Open Unigram and Unigram Ultra version information in a read-only window"
 msgstr "Mở thông tin phiên bản Unigram và Unigram Ultra trong cửa sổ chỉ đọc"
 
-#: addon\appModules\unigram.py:4913
+#: addon\appModules\unigram.py:5400
 #, python-brace-format
 msgid ""
 "Unigram version: {unigramVersion}.\n"
@@ -921,117 +885,116 @@ msgstr ""
 #. Add-on summary/title, usually the user visible name of the add-on
 #. Translators: Summary/title for this add-on
 #. to be shown on installation and add-on information found in add-on store.
-#: addon\appModules\unigram.py:4918 buildVars.py:15
+#: addon\appModules\unigram.py:5405 buildVars.py:15
 msgid "Unigram Ultra"
 msgstr "Unigram Ultra"
 
 #. TRANSLATORS: Input help message for showing help with shortcuts
-#: addon\appModules\unigram.py:4922
+#: addon\appModules\unigram.py:5409
 msgid "Show a list of all Unigram Ultra shortcuts"
 msgstr "Hiển thị danh sách tất cả các phím tắt của Unigram Ultra"
 
-#: addon\appModules\unigram.py:4932
+#: addon\appModules\unigram.py:5426
 msgid "List of shortcuts"
 msgstr "Danh sách phím tắt"
 
 #. TRANSLATORS: Input help message for going to the end of chat
-#: addon\appModules\unigram.py:4937
+#: addon\appModules\unigram.py:5431
 msgid "Go to the end"
 msgstr "Đi đến cuối"
 
 #. TRANSLATORS: Input help message for going to search results list
-#: addon\appModules\unigram.py:4949
+#: addon\appModules\unigram.py:5443
 msgid "Go to the list with search results"
 msgstr "Đi đến danh sách kết quả tìm kiếm"
 
 #. TRANSLATORS: Message spoken when the message search found nothing
-#: addon\appModules\unigram.py:4997 addon\appModules\unigram.py:5010
+#: addon\appModules\unigram.py:5491 addon\appModules\unigram.py:5504
 msgid "No search results"
 msgstr "Không có kết quả tìm kiếm"
 
 #. TRANSLATORS: Input help message for going to next search result
-#: addon\appModules\unigram.py:5018
+#: addon\appModules\unigram.py:5512
 msgid "Go to the next search result"
 msgstr "Đi đến kết quả tìm kiếm tiếp theo"
 
 #. TRANSLATORS: Message spoken when there is no next search result
-#: addon\appModules\unigram.py:5027
+#: addon\appModules\unigram.py:5521
 msgid "No next search result"
 msgstr "Không có kết quả tìm kiếm tiếp theo"
 
 #. TRANSLATORS: Input help message for going to previous search result
-#: addon\appModules\unigram.py:5034
+#: addon\appModules\unigram.py:5528
 msgid "Go to the previous search result"
 msgstr "Đi đến kết quả tìm kiếm trước đó"
 
 #. TRANSLATORS: Message spoken when there is no previous search result
-#: addon\appModules\unigram.py:5043
+#: addon\appModules\unigram.py:5537
 msgid "No previous search result"
 msgstr "Không có kết quả tìm kiếm trước đó"
 
 #. TRANSLATORS: Input help message for navigating to next chat
-#: addon\appModules\unigram.py:5050
+#: addon\appModules\unigram.py:5544
 msgid "Navigate to next chat in the list"
 msgstr "Chuyển đến cuộc trò chuyện tiếp theo trong danh sách"
 
 #. TRANSLATORS: Input help message for navigating to previous chat
-#: addon\appModules\unigram.py:5089
+#: addon\appModules\unigram.py:5583
 msgid "Navigate to previous chat in the list"
 msgstr "Chuyển đến cuộc trò chuyện trước đó trong danh sách"
 
 #. TRANSLATORS: Title for dialog when no updates are available
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:52
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:50
 msgid "No updates available"
 msgstr "Không có bản cập nhật nào"
 
 #. TRANSLATORS: Title for update dialog
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:52
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:130
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:213
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:50
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:128
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:211
 msgid "Unigram Ultra update"
 msgstr "Cập nhật Unigram Ultra"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:104
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:102
 msgid "Unable to open Unigram Ultra sounds folder"
 msgstr "Không thể mở thư mục âm thanh của Unigram Ultra"
 
 #. TRANSLATORS: Text in update dialog asking if user wants to update
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:132
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:130
 msgid ""
 "A new version of the add-on is available. Do you want to update Unigram "
 "Ultra to version %version?"
 msgstr ""
-"Đã có phiên bản mới của tiện ích bổ sung. Bạn có muốn cập nhật Unigram Ultra"
-" lên phiên bản %version không?"
+"Đã có phiên bản mới của tiện ích bổ sung. Bạn có muốn cập nhật Unigram Ultra "
+"lên phiên bản %version không?"
 
 #. TRANSLATORS: Label for changes section in update dialog
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:135
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:133
 msgid "Changes in this version:"
 msgstr "Thay đổi trong phiên bản này:"
 
 #. TRANSLATORS: Message when no update information is available
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:138
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:136
 msgid "No update information"
 msgstr "Không có thông tin cập nhật"
 
 #. TRANSLATORS: Button label for confirming update
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:149
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:147
 msgid "Yes, update"
 msgstr "Có, cập nhật"
 
 #. TRANSLATORS: Button label for declining update
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:151
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:149
 msgid "No, not now"
 msgstr "Không, để sau"
 
 #. TRANSLATORS: Download progress message
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:166
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:164
 msgid "Download in progress"
 msgstr "Đang tải xuống"
 
-#. TRANSLATORS: Message when the new version of the add-on requires a newer
-#. NVDA
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:212
+#. TRANSLATORS: Message when the new version of the add-on requires a newer NVDA
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:210
 msgid ""
 "The new version of Unigram Ultra is not compatible with this version of "
 "NVDA. Please update NVDA first."
@@ -1040,155 +1003,154 @@ msgstr ""
 "Vui lòng cập nhật NVDA trước."
 
 #. TRANSLATORS: Input help message for opening settings window
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:244
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:253
 msgid "Open Unigram Ultra settings window"
 msgstr "Mở cửa sổ cài đặt Unigram Ultra"
 
 #. TRANSLATORS: Input help message for accepting calls
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:256
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:265
 msgid "Accept call"
 msgstr "Chấp nhận cuộc gọi"
 
 #. TRANSLATORS: Input help message for declining/ending calls
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:271
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:280
 msgid ""
 "Press \"Decline call\" button if there is an incoming call, \"End call\" "
 "button if a call is in progress or leave voice chat if it is active."
 msgstr ""
-"Nhấn nút \"Từ chối cuộc gọi\" nếu có cuộc gọi đến, nút \"Kết thúc cuộc gọi\""
-" nếu cuộc gọi đang diễn ra, hoặc rời khỏi trò chuyện thoại nếu đang hoạt "
-"động."
+"Nhấn nút \"Từ chối cuộc gọi\" nếu có cuộc gọi đến, nút \"Kết thúc cuộc gọi\" "
+"nếu cuộc gọi đang diễn ra, hoặc rời khỏi trò chuyện thoại nếu đang hoạt động."
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:293
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:302
 msgid "Before chat name"
 msgstr "Trước tên cuộc trò chuyện"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:294
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:303
 msgid "After chat name"
 msgstr "Sau tên cuộc trò chuyện"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:295
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:304
 msgid "Do not speak chat type"
 msgstr "Không đọc loại cuộc trò chuyện"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:298
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:307
 msgid "Revert to standard voice message recording behavior"
 msgstr "Khôi phục hành vi ghi âm tin nhắn thoại tiêu chuẩn"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:299
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:308
 msgid "Text notification"
 msgstr "Thông báo bằng văn bản"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:300
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:309
 msgid "sound notification"
 msgstr "thông báo bằng âm thanh"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:303
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:312
 msgid "Only announce progress bars during file uploads and downloads"
 msgstr "Chỉ thông báo thanh tiến trình khi tải tệp lên và xuống"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:308
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:317
 msgid "Do not say at all"
 msgstr "Không đọc gì cả"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:309
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:318
 msgid "Only in sent messages"
 msgstr "Chỉ trong tin nhắn đã gửi"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:310
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:319
 msgid "Only in received messages"
 msgstr "Chỉ trong tin nhắn đã nhận"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:311
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:320
 msgid "In all messages"
 msgstr "Trong tất cả tin nhắn"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:314
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:323
 msgid "Do nothing"
 msgstr "Không làm gì cả"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:315
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:324
 msgid "Activate editing of last sent message"
 msgstr "Kích hoạt chỉnh sửa tin nhắn đã gửi gần nhất"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:316
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:325
 msgid "Move focus to the last message in a chat"
 msgstr "Di chuyển tiêu điểm đến tin nhắn cuối cùng trong cuộc trò chuyện"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:317
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:326
 msgid "Move focus to the last focused message in a chat"
 msgstr ""
 "Di chuyển tiêu điểm đến tin nhắn được lấy tiêu điểm gần nhất trong cuộc trò "
 "chuyện"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:320
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:329
 msgid "Say \"Recording a voice message\" and the elapsed time"
 msgstr "Nói \"Đang ghi tin nhắn thoại\" kèm thời gian đã trôi qua"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:321
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:330
 msgid "Say \"Recording a voice message\" without the elapsed time"
 msgstr "Nói \"Đang ghi tin nhắn thoại\" không kèm thời gian đã trôi qua"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:322
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:331
 msgid ""
-"Like version 5.4: keep the focus in the message field and never announce the"
-" button"
+"Like version 5.4: keep the focus in the message field and never announce the "
+"button"
 msgstr ""
 "Giống phiên bản 5.4: giữ tiêu điểm ở ô soạn tin nhắn và không bao giờ thông "
 "báo nút bấm"
 
 #. TRANSLATORS: Label for language selection combo box in settings
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:328
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:337
 msgid "Interface language in Unigram:"
 msgstr "Ngôn ngữ giao diện trong Unigram:"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:333
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:342
 msgid "Automatically move focus to the chat list when Unigram starts"
 msgstr ""
 "Tự động di chuyển tiêu điểm đến danh sách cuộc trò chuyện khi Unigram khởi "
 "động"
 
 #. TRANSLATORS: Label for chat type announcement combo box in settings
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:337
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:346
 msgid "Speak the type of chat in the chat list:"
 msgstr "Đọc loại cuộc trò chuyện trong danh sách cuộc trò chuyện:"
 
 #. TRANSLATORS: Label for the list of chat list announcements in settings
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:341
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:350
 msgid "Announce on chat list:"
 msgstr "Thông báo trong danh sách trò chuyện:"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:349
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:358
 msgid "Muted chat"
 msgstr "Cuộc trò chuyện đã tắt tiếng"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:350
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:359
 msgid "Pinned chat"
 msgstr "Cuộc trò chuyện đã ghim"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:353
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:362
 msgid "Online status"
 msgstr "Trạng thái trực tuyến"
 
 #. TRANSLATORS: Label for message sender announcement combo box in settings
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:366
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:375
 msgid "Say the sender's name in:"
 msgstr "Đọc tên người gửi trong:"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:370
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:379
 msgid "Action when pressing the up arrow in the message edit field"
 msgstr "Hành động khi nhấn mũi tên lên trong ô soạn thảo tin nhắn"
 
 #. TRANSLATORS: Checkbox for announcing "Not seen" before message content
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:373
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:382
 msgid "Speak \"Not Seen\" before reading contents of a message"
 msgstr "Đọc \"Chưa xem\" trước khi đọc nội dung tin nhắn"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:378
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:387
 msgid "Announce message headers after the message content"
 msgstr "Thông báo tiêu đề tin nhắn sau nội dung tin nhắn"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:382
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:391
 msgid ""
 "Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
 "communities"
@@ -1197,51 +1159,50 @@ msgstr ""
 "cộng đồng"
 
 #. TRANSLATORS: Checkbox for announcing folder names when switching
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:386
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:395
 msgid "Speak folder names when switching between them"
 msgstr "Đọc tên thư mục khi chuyển đổi giữa các thư mục"
 
 #. TRANSLATORS: Checkbox for sound notification when deleting
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:389
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:398
 msgid "Notify about deleting a message and chat with a sound"
 msgstr "Thông báo bằng âm thanh khi xóa tin nhắn và cuộc trò chuyện"
 
 #. TRANSLATORS: Checkbox for confirmation dialog when deleting
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:392
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:401
 msgid "Display confirmation dialog when deleting messages and chats"
 msgstr "Hiển thị hộp thoại xác nhận khi xóa tin nhắn và cuộc trò chuyện"
 
-#. TRANSLATORS: Unigram announces recording cancellation itself.
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:395
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:405
 msgid "Notification when a voice message recording starts or is sent:"
 msgstr "Thông báo khi bắt đầu hoặc gửi bản ghi âm tin nhắn thoại:"
 
 #. TRANSLATORS: Label for progress bar announcement combo box
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:398
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:411
 msgid "Select the progress bar notification level:"
 msgstr "Chọn mức độ thông báo thanh tiến trình:"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:401
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:414
 msgid "File transfer progress announcement interval (percent):"
 msgstr "Khoảng thời gian thông báo tiến trình truyền tệp (phần trăm):"
 
 #. TRANSLATORS: Checkbox for reading URL descriptions
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:404
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:417
 msgid "Read description of URLs attached to messages"
 msgstr "Đọc mô tả của URL đính kèm trong tin nhắn"
 
 #. TRANSLATORS: Checkbox for reading full YouTube descriptions
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:407
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:420
 msgid "Read full video description in YouTube URLs"
 msgstr "Đọc đầy đủ mô tả video trong URL YouTube"
 
 #. TRANSLATORS: Checkbox for announcing message reactions
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:410
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:423
 msgid "Announce if the message contains a reaction"
 msgstr "Thông báo nếu tin nhắn có chứa phản ứng"
 
 #. TRANSLATORS: Checkbox for fixing toggle button issues
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:414
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:427
 msgid ""
 "Check this box if the voice message recording function or the voice message "
 "playback speed change function does not work properly"
@@ -1249,18 +1210,16 @@ msgstr ""
 "Đánh dấu vào ô này nếu chức năng ghi âm tin nhắn thoại hoặc chức năng thay "
 "đổi tốc độ phát tin nhắn thoại hoạt động không đúng"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:418
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:431
 msgid "Play a sound when reaching the end of a chat"
 msgstr "Phát âm thanh khi đến cuối cuộc trò chuyện"
 
-#. Play looped Typing.wav while the other side is typing/recording in the open
-#. chat (5.5.1)
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:421
+#. Play looped Typing.wav while the other side is typing/recording in the open chat (5.5.1)
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:434
 msgid "Play a sound while the other side is typing in the open chat"
-msgstr ""
-"Phát âm thanh khi phía bên kia đang nhập trong cuộc trò chuyện đang mở"
+msgstr "Phát âm thanh khi phía bên kia đang nhập trong cuộc trò chuyện đang mở"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:427
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:440
 msgid ""
 "Behavior added after version 5.4 (uncheck an item to use the version 5.4 "
 "behavior)"
@@ -1268,11 +1227,11 @@ msgstr ""
 "Hành vi được thêm vào sau phiên bản 5.4 (bỏ chọn một mục để sử dụng hành vi "
 "của phiên bản 5.4)"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:433
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:446
 msgid "When the focus is on the voice message record button, announce it as:"
 msgstr "Khi tiêu điểm ở nút ghi âm tin nhắn thoại, thông báo nút này là:"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:440
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:453
 msgid ""
 "Read the full text of rich messages with ALT+C. When unchecked, ALT+C works "
 "like version 5.4 and shows only the plain message text"
@@ -1281,19 +1240,18 @@ msgstr ""
 "chọn, ALT+C hoạt động như phiên bản 5.4 và chỉ hiển thị văn bản thuần của "
 "tin nhắn"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:446
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:459
 msgid ""
 "In a group or channel profile, announce the chat name and member count "
 "instead of \"Identity root\" when tabbing past the name. When unchecked, "
-"version 5.4 behavior is used and the button is announced as \"Identity "
-"root\""
+"version 5.4 behavior is used and the button is announced as \"Identity root\""
 msgstr ""
 "Trong hồ sơ nhóm hoặc kênh, thông báo tên cuộc trò chuyện và số lượng thành "
-"viên thay vì \"Identity root\" khi dùng Tab để đi qua tên. Khi bỏ chọn, hành"
-" vi của phiên bản 5.4 được sử dụng và nút này được thông báo là \"Identity "
+"viên thay vì \"Identity root\" khi dùng Tab để đi qua tên. Khi bỏ chọn, hành "
+"vi của phiên bản 5.4 được sử dụng và nút này được thông báo là \"Identity "
 "root\""
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:453
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:466
 msgid ""
 "Announce \"Reply\" or \"Editing\" in the message edit field when a message "
 "is being replied to or edited. When unchecked, version 5.4 behavior is used "
@@ -1304,108 +1262,231 @@ msgstr ""
 "bản 5.4 được sử dụng và lời nhắc tin nhắn thông thường sẽ được thông báo "
 "thay thế"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:460
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:473
 msgid ""
 "Announce the chat or topic a message will be sent to in the message edit "
 "field. When unchecked, version 5.4 behavior is used and the field is "
 "announced without it"
 msgstr ""
 "Thông báo cuộc trò chuyện hoặc chủ đề mà tin nhắn sẽ được gửi đến trong ô "
-"soạn tin nhắn. Khi bỏ chọn, hành vi của phiên bản 5.4 được sử dụng và ô được"
-" thông báo mà không có thông tin này"
+"soạn tin nhắn. Khi bỏ chọn, hành vi của phiên bản 5.4 được sử dụng và ô được "
+"thông báo mà không có thông tin này"
 
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:466
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:479
 msgid ""
 "Do not announce \"list\" before a message when moving through a chat with "
 "the arrow keys. When unchecked, version 5.4 behavior is used and NVDA "
 "announces the message list as usual"
 msgstr ""
 "Không thông báo \"danh sách\" trước tin nhắn khi di chuyển qua cuộc trò "
-"chuyện bằng các phím mũi tên. Khi bỏ chọn, hành vi của phiên bản 5.4 được sử"
-" dụng và NVDA sẽ thông báo danh sách tin nhắn như bình thường"
+"chuyện bằng các phím mũi tên. Khi bỏ chọn, hành vi của phiên bản 5.4 được sử "
+"dụng và NVDA sẽ thông báo danh sách tin nhắn như bình thường"
 
 #. Button to open the bundled sounds folder (5.5.4)
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:470
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:483
 msgid "Open Unigram Ultra sounds folder"
 msgstr "Mở thư mục âm thanh của Unigram Ultra"
 
 #. TRANSLATORS: Checkbox for automatic update checking
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:473
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:486
 msgid "Check for Unigram Ultra updates on NVDA startup"
 msgstr "Kiểm tra cập nhật Unigram Ultra khi NVDA khởi động"
 
 #. TRANSLATORS: Button to manually check for updates
-#: addon\GlobalPlugins\UnigramPlus\__init__.py:476
+#: addon\GlobalPlugins\UnigramUltra\__init__.py:489
 msgid "Check for &updates"
 msgstr "Kiểm tra &cập nhật"
 
 #: buildVars.py:19
 msgid ""
-"This add-on adds a lot of hotkeys for quick navigation through the main "
-"elements of the Unigram application, convenient interaction with Chat "
-"messages, and also adds many small improvements that make working in Unigram"
-" much easier"
+"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
+"providing fast navigation shortcuts, reliable voice/media controls, improved "
+"Persian and multilingual support, and fixes for Unigram 13.x. Maintained by "
+"Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
+"Kostya Gladkiy and contributors."
 msgstr ""
-"Tiện ích bổ sung này thêm nhiều phím tắt để điều hướng nhanh qua các thành "
-"phần chính của ứng dụng Unigram, tương tác thuận tiện với tin nhắn trò "
-"chuyện, đồng thời bổ sung nhiều cải tiến nhỏ giúp việc sử dụng Unigram dễ "
-"dàng hơn nhiều"
+"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
+"providing fast navigation shortcuts, reliable voice/media controls, improved "
+"Persian and multilingual support, and fixes for Unigram 13.x. Maintained by "
+"Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
+"Kostya Gladkiy and contributors."
 
 #: changelog.py:5
 msgid ""
-"- Based on Kostya Gladkiy's UnigramPlus 6.0.0. The features this fork added in versions 5.5 to 5.8.7 and their settings are kept; where both fixed the same problem, the code of 6.0.0 is used.\n"
-"- New from 6.0.0: \"Announce on chat list\" in the UnigramPlus settings, which chooses whether muted and pinned chats, Premium and verified accounts and the online status are announced in the chat list; Alt+Up and Alt+Down Arrow announce the chat they switch to; the focus returns to a channel message after its comments are closed; Space opens or downloads a file in lists of files; and the Bosnian translation.\n"
-"- Alt+P (play or pause the audio player), Alt+E (close it) and Alt+End (go to the end of the chat) work again, Alt+O presses the More options button, Ctrl+S saves the file of a message and Ctrl+Shift+C copies a message with its formatting.\n"
-"- Fixed in the code of 6.0.0: Ctrl+R and Ctrl+D are left to Unigram again, as in 5.8.7, since its Ctrl+R started no recording in Unigram 13.3 and its Ctrl+D also canceled a reply or an edit (Escape does that) and, pressed twice, changed the voice message recording notification; Ctrl+Shift+C finds Copy, which Unigram 11.13.2 and later show with a new icon; buttons that show only an icon are named again; and messages are recognized again with \"Chinese (Traditional)\" as the interface language. A chat whose name contains a word that is also a status, such as \"Pinned\", keeps it, and Cancel in the UnigramPlus settings now also undoes changes in \"Announce on chat list\".\n"
-"- In Telegram Desktop the Telegram Desktop add-on is used when it is installed; otherwise Alt+1, Alt+2 and Alt+D move to the chats, the messages and the message field.\n"
-"- The unread count of a chat folder is always announced and the call buttons announce their own state, so the two settings for them are gone. Alt+2 no longer presses Unigram's Go to bottom button first, and in Unigram 13.0 to 13.2 Space no longer plays voice messages, which Unigram 13.3 plays itself.\n"
-"- Updated translations."
+"- Fixed Alt+T failing to announce the open chat's name and status (online / "
+"last seen) and disappearing from NVDA Input Gestures due to a misplaced "
+"@script decorator.\n"
+"- Added fallback header text extraction and UIA lookup in Alt+T so chat name "
+"and status are announced reliably even when Profile.name is incomplete or "
+"deeply nested in Unigram 13.x.\n"
+"- Restored focus to the last focused chat row in ChatsList when pressing "
+"Escape in an open chat moves focus to the list header or first row (PR #1 by "
+"@serrebidev).\n"
+"- Clarified the Alt+T shortcut description in the English and Persian help "
+"lists (Alt+H) and Persian Input Gestures."
 msgstr ""
-"- Dựa trên UnigramPlus 6.0.0 của Kostya Gladkiy. Các tính năng mà bản fork này đã thêm trong các phiên bản 5.5 đến 5.8.7 cùng cài đặt của chúng được giữ lại; ở những chỗ cả hai cùng sửa một lỗi, mã của 6.0.0 được dùng.\n"
-"- Mới từ 6.0.0: \"Thông báo trong danh sách trò chuyện\" trong cài đặt UnigramPlus, để chọn có thông báo trong danh sách trò chuyện các cuộc trò chuyện đã tắt tiếng và đã ghim, tài khoản Premium và đã xác minh, cùng trạng thái trực tuyến hay không; Alt+Mũi tên lên và Alt+Mũi tên xuống thông báo cuộc trò chuyện được chuyển đến; tiêu điểm trở về tin nhắn của kênh sau khi đóng phần bình luận của nó; phím cách mở hoặc tải xuống tệp trong danh sách tệp; và bản dịch tiếng Bosnia.\n"
-"- Alt+P (phát hoặc tạm dừng trình phát âm thanh), Alt+E (đóng nó) và Alt+End (đi đến cuối cuộc trò chuyện) hoạt động trở lại, Alt+O nhấn nút Thêm tùy chọn, Ctrl+S lưu tệp của tin nhắn và Ctrl+Shift+C sao chép tin nhắn cùng định dạng.\n"
-"- Đã sửa trong mã của 6.0.0: Ctrl+R và Ctrl+D lại để Unigram xử lý như trong 5.8.7, vì Ctrl+R của nó không bắt đầu ghi âm trong Unigram 13.3, còn Ctrl+D của nó cũng hủy trả lời hoặc chỉnh sửa (việc mà Escape làm) và nhấn hai lần thì chuyển đổi cách thông báo khi ghi âm tin nhắn thoại; Ctrl+Shift+C tìm thấy lệnh Sao chép mà Unigram 11.13.2 trở lên hiển thị bằng biểu tượng mới; các nút chỉ hiển thị biểu tượng lại có tên; và tin nhắn lại được nhận diện khi ngôn ngữ giao diện là \"Tiếng Trung (Phồn thể)\". Cuộc trò chuyện có tên chứa một từ cũng là trạng thái, chẳng hạn \"Đã ghim\", vẫn giữ từ đó, và Hủy trong cài đặt UnigramPlus nay cũng hoàn tác các thay đổi trong \"Thông báo trong danh sách trò chuyện\".\n"
-"- Trong Telegram Desktop, add-on Telegram Desktop được dùng khi đã cài đặt; nếu không, Alt+1, Alt+2 và Alt+D chuyển đến các cuộc trò chuyện, tin nhắn và ô soạn tin nhắn.\n"
-"- Số chưa đọc của thư mục trò chuyện luôn được thông báo và các nút cuộc gọi tự thông báo trạng thái của chúng, nên hai cài đặt cho chúng đã bị bỏ. Alt+2 không còn nhấn nút Đi xuống cuối của Unigram trước, và trong Unigram 13.0 đến 13.2, phím cách không còn phát tin nhắn thoại; Unigram 13.3 tự phát chúng.\n"
-"- Đã cập nhật các bản dịch."
+"- Đã khắc phục lỗi tổ hợp phím Alt+T không thông báo tên và trạng thái (trực "
+"tuyến / lần cuối online) của cuộc trò chuyện đang mở và biến mất khỏi NVDA "
+"Input Gestures do vị trí đặt sai của decorator @script.\n"
+"- Đã thêm tính năng trích xuất văn bản tiêu đề dự phòng và tra cứu UIA trong "
+"tổ hợp phím Alt+T để tên và trạng thái trò chuyện được thông báo một cách "
+"đáng tin cậy ngay cả khi Profile.name không đầy đủ hoặc được lồng sâu trong "
+"Unigram 13.x.\n"
+"- Khôi phục tiêu điểm về hàng trò chuyện được chọn cuối cùng trong ChatsList "
+"khi nhấn phím Escape trong một cuộc trò chuyện đang mở, tiêu điểm sẽ di "
+"chuyển đến tiêu đề danh sách hoặc hàng đầu tiên (PR #1 của @serrebidev).\n"
+"- Làm rõ mô tả phím tắt Alt+T trong danh sách trợ giúp tiếng Anh và tiếng Ba "
+"Tư (Alt+H) và Cử chỉ nhập liệu tiếng Ba Tư."
 
-msgid ""
-"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
-"providing fast navigation shortcuts, reliable voice/media controls, improved"
-" Persian and multilingual support, and fixes for Unigram 13.x. Maintained by"
-" Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
-"Kostya Gladkiy and contributors."
-msgstr ""
-"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
-"providing fast navigation shortcuts, reliable voice/media controls, improved"
-" Persian and multilingual support, and fixes for Unigram 13.x. Maintained by"
-" Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
-"Kostya Gladkiy and contributors."
+#~ msgid "Voice recording notifications set to text"
+#~ msgstr "Thông báo ghi âm giọng nói được đặt thành văn bản"
 
-msgid ""
-"- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.\n"
-"- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.\n"
-"- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.\n"
-"- Added smart Download vs Play button detection (MediaActionButton), real sub-5% transfer percentages, video download size progress (X / Y MB), and full Persian digits/units support.\n"
-"- Added adaptive single-column window navigation for Alt+1, Alt+4, and Alt+M, Profile opened/closed announcements, zero-lag list navigation speech cutoff, and focus restoration after voice message rewind (Ctrl+Alt+Left/Right).\n"
-"- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.\n"
-"- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.\n"
-"- Automatically replaces conflicting UnigramPlus installations on install, migrates UnigramPlus.ini to UnigramUltra.ini, fixes GlobalPlugin reload leaks, and supports NVDA 2026.3.1."
-msgstr ""
-"- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.\n"
-"- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.\n"
-"- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.\n"
-"- Added smart Download vs Play button detection (MediaActionButton), real sub-5% transfer percentages, video download size progress (X / Y MB), and full Persian digits/units support.\n"
-"- Added adaptive single-column window navigation for Alt+1, Alt+4, and Alt+M, Profile opened/closed announcements, zero-lag list navigation speech cutoff, and focus restoration after voice message rewind (Ctrl+Alt+Left/Right).\n"
-"- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.\n"
-"- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.\n"
-"- Automatically replaces conflicting UnigramPlus installations on install, migrates UnigramPlus.ini to UnigramUltra.ini, fixes GlobalPlugin reload leaks, and supports NVDA 2026.3.1."
+#~ msgid "Voice recording notifications set to sounds"
+#~ msgstr "Thông báo ghi âm giọng nói được đặt thành âm thanh"
 
-msgid "Profile opened"
-msgstr "Đã mở hồ sơ"
+#~ msgid "Recording voice messages has standard behavior"
+#~ msgstr "Việc ghi âm tin nhắn thoại có quy trình tiêu chuẩn"
 
-msgid "Profile closed"
-msgstr "Đã đóng hồ sơ"
+#~ msgid "Reply canceled"
+#~ msgstr "Phản hồi đã bị hủy"
+
+#~ msgid "Edit canceled"
+#~ msgstr "Chỉnh sửa đã bị hủy"
+
+#~ msgid "Rewinds voice message"
+#~ msgstr "Tua lại tin nhắn thoại"
+
+#~ msgid "Fast forwards voice message"
+#~ msgstr "Tua nhanh tin nhắn thoại"
+
+#~ msgid ""
+#~ "This add-on adds a lot of hotkeys for quick navigation through the main "
+#~ "elements of the Unigram application, convenient interaction with Chat "
+#~ "messages, and also adds many small improvements that make working in "
+#~ "Unigram much easier"
+#~ msgstr ""
+#~ "Tiện ích bổ sung này thêm nhiều phím tắt để điều hướng nhanh qua các "
+#~ "thành phần chính của ứng dụng Unigram, tương tác thuận tiện với tin nhắn "
+#~ "trò chuyện, đồng thời bổ sung nhiều cải tiến nhỏ giúp việc sử dụng "
+#~ "Unigram dễ dàng hơn nhiều"
+
+#~ msgid ""
+#~ "- Based on Kostya Gladkiy's UnigramPlus 6.0.0. The features this fork "
+#~ "added in versions 5.5 to 5.8.7 and their settings are kept; where both "
+#~ "fixed the same problem, the code of 6.0.0 is used.\n"
+#~ "- New from 6.0.0: \"Announce on chat list\" in the UnigramPlus settings, "
+#~ "which chooses whether muted and pinned chats, Premium and verified "
+#~ "accounts and the online status are announced in the chat list; Alt+Up and "
+#~ "Alt+Down Arrow announce the chat they switch to; the focus returns to a "
+#~ "channel message after its comments are closed; Space opens or downloads a "
+#~ "file in lists of files; and the Bosnian translation.\n"
+#~ "- Alt+P (play or pause the audio player), Alt+E (close it) and Alt+End "
+#~ "(go to the end of the chat) work again, Alt+O presses the More options "
+#~ "button, Ctrl+S saves the file of a message and Ctrl+Shift+C copies a "
+#~ "message with its formatting.\n"
+#~ "- Fixed in the code of 6.0.0: Ctrl+R and Ctrl+D are left to Unigram "
+#~ "again, as in 5.8.7, since its Ctrl+R started no recording in Unigram 13.3 "
+#~ "and its Ctrl+D also canceled a reply or an edit (Escape does that) and, "
+#~ "pressed twice, changed the voice message recording notification; "
+#~ "Ctrl+Shift+C finds Copy, which Unigram 11.13.2 and later show with a new "
+#~ "icon; buttons that show only an icon are named again; and messages are "
+#~ "recognized again with \"Chinese (Traditional)\" as the interface "
+#~ "language. A chat whose name contains a word that is also a status, such "
+#~ "as \"Pinned\", keeps it, and Cancel in the UnigramPlus settings now also "
+#~ "undoes changes in \"Announce on chat list\".\n"
+#~ "- In Telegram Desktop the Telegram Desktop add-on is used when it is "
+#~ "installed; otherwise Alt+1, Alt+2 and Alt+D move to the chats, the "
+#~ "messages and the message field.\n"
+#~ "- The unread count of a chat folder is always announced and the call "
+#~ "buttons announce their own state, so the two settings for them are gone. "
+#~ "Alt+2 no longer presses Unigram's Go to bottom button first, and in "
+#~ "Unigram 13.0 to 13.2 Space no longer plays voice messages, which Unigram "
+#~ "13.3 plays itself.\n"
+#~ "- Updated translations."
+#~ msgstr ""
+#~ "- Dựa trên UnigramPlus 6.0.0 của Kostya Gladkiy. Các tính năng mà bản "
+#~ "fork này đã thêm trong các phiên bản 5.5 đến 5.8.7 cùng cài đặt của chúng "
+#~ "được giữ lại; ở những chỗ cả hai cùng sửa một lỗi, mã của 6.0.0 được "
+#~ "dùng.\n"
+#~ "- Mới từ 6.0.0: \"Thông báo trong danh sách trò chuyện\" trong cài đặt "
+#~ "UnigramPlus, để chọn có thông báo trong danh sách trò chuyện các cuộc trò "
+#~ "chuyện đã tắt tiếng và đã ghim, tài khoản Premium và đã xác minh, cùng "
+#~ "trạng thái trực tuyến hay không; Alt+Mũi tên lên và Alt+Mũi tên xuống "
+#~ "thông báo cuộc trò chuyện được chuyển đến; tiêu điểm trở về tin nhắn của "
+#~ "kênh sau khi đóng phần bình luận của nó; phím cách mở hoặc tải xuống tệp "
+#~ "trong danh sách tệp; và bản dịch tiếng Bosnia.\n"
+#~ "- Alt+P (phát hoặc tạm dừng trình phát âm thanh), Alt+E (đóng nó) và "
+#~ "Alt+End (đi đến cuối cuộc trò chuyện) hoạt động trở lại, Alt+O nhấn nút "
+#~ "Thêm tùy chọn, Ctrl+S lưu tệp của tin nhắn và Ctrl+Shift+C sao chép tin "
+#~ "nhắn cùng định dạng.\n"
+#~ "- Đã sửa trong mã của 6.0.0: Ctrl+R và Ctrl+D lại để Unigram xử lý như "
+#~ "trong 5.8.7, vì Ctrl+R của nó không bắt đầu ghi âm trong Unigram 13.3, "
+#~ "còn Ctrl+D của nó cũng hủy trả lời hoặc chỉnh sửa (việc mà Escape làm) và "
+#~ "nhấn hai lần thì chuyển đổi cách thông báo khi ghi âm tin nhắn thoại; "
+#~ "Ctrl+Shift+C tìm thấy lệnh Sao chép mà Unigram 11.13.2 trở lên hiển thị "
+#~ "bằng biểu tượng mới; các nút chỉ hiển thị biểu tượng lại có tên; và tin "
+#~ "nhắn lại được nhận diện khi ngôn ngữ giao diện là \"Tiếng Trung (Phồn thể)"
+#~ "\". Cuộc trò chuyện có tên chứa một từ cũng là trạng thái, chẳng hạn \"Đã "
+#~ "ghim\", vẫn giữ từ đó, và Hủy trong cài đặt UnigramPlus nay cũng hoàn tác "
+#~ "các thay đổi trong \"Thông báo trong danh sách trò chuyện\".\n"
+#~ "- Trong Telegram Desktop, add-on Telegram Desktop được dùng khi đã cài "
+#~ "đặt; nếu không, Alt+1, Alt+2 và Alt+D chuyển đến các cuộc trò chuyện, tin "
+#~ "nhắn và ô soạn tin nhắn.\n"
+#~ "- Số chưa đọc của thư mục trò chuyện luôn được thông báo và các nút cuộc "
+#~ "gọi tự thông báo trạng thái của chúng, nên hai cài đặt cho chúng đã bị "
+#~ "bỏ. Alt+2 không còn nhấn nút Đi xuống cuối của Unigram trước, và trong "
+#~ "Unigram 13.0 đến 13.2, phím cách không còn phát tin nhắn thoại; Unigram "
+#~ "13.3 tự phát chúng.\n"
+#~ "- Đã cập nhật các bản dịch."
+
+#~ msgid ""
+#~ "- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi "
+#~ "(@avanet_team), built on UnigramPlus 6.0.0 and community improvements "
+#~ "under GPL 2.\n"
+#~ "- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), "
+#~ "receiving live-chat updates, or encountering incomplete UIA elements "
+#~ "without a message overlay.\n"
+#~ "- Restored Space key media playback and downloads (including voice "
+#~ "messages, albums, and file transfers) in Unigram 13.0–13.2 while "
+#~ "preserving native Space handling in Unigram 13.3+.\n"
+#~ "- Added smart Download vs Play button detection (MediaActionButton), real "
+#~ "sub-5% transfer percentages, video download size progress (X / Y MB), and "
+#~ "full Persian digits/units support.\n"
+#~ "- Added adaptive single-column window navigation for Alt+1, Alt+4, and "
+#~ "Alt+M, Profile opened/closed announcements, zero-lag list navigation "
+#~ "speech cutoff, and focus restoration after voice message rewind "
+#~ "(Ctrl+Alt+Left/Right).\n"
+#~ "- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and "
+#~ "Alt+T alongside legacy call headers.\n"
+#~ "- Completed Persian (fa) support for typing indicators, admin/owner role "
+#~ "labels, More Options button detection, and polished documentation.\n"
+#~ "- Automatically replaces conflicting UnigramPlus installations on "
+#~ "install, migrates UnigramPlus.ini to UnigramUltra.ini, fixes GlobalPlugin "
+#~ "reload leaks, and supports NVDA 2026.3.1."
+#~ msgstr ""
+#~ "- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi "
+#~ "(@avanet_team), built on UnigramPlus 6.0.0 and community improvements "
+#~ "under GPL 2.\n"
+#~ "- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), "
+#~ "receiving live-chat updates, or encountering incomplete UIA elements "
+#~ "without a message overlay.\n"
+#~ "- Restored Space key media playback and downloads (including voice "
+#~ "messages, albums, and file transfers) in Unigram 13.0–13.2 while "
+#~ "preserving native Space handling in Unigram 13.3+.\n"
+#~ "- Added smart Download vs Play button detection (MediaActionButton), real "
+#~ "sub-5% transfer percentages, video download size progress (X / Y MB), and "
+#~ "full Persian digits/units support.\n"
+#~ "- Added adaptive single-column window navigation for Alt+1, Alt+4, and "
+#~ "Alt+M, Profile opened/closed announcements, zero-lag list navigation "
+#~ "speech cutoff, and focus restoration after voice message rewind "
+#~ "(Ctrl+Alt+Left/Right).\n"
+#~ "- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and "
+#~ "Alt+T alongside legacy call headers.\n"
+#~ "- Completed Persian (fa) support for typing indicators, admin/owner role "
+#~ "labels, More Options button detection, and polished documentation.\n"
+#~ "- Automatically replaces conflicting UnigramPlus installations on "
+#~ "install, migrates UnigramPlus.ini to UnigramUltra.ini, fixes GlobalPlugin "
+#~ "reload leaks, and supports NVDA 2026.3.1."
 
 #~ msgid "Microphone on"
 #~ msgstr "Bật micro"
@@ -1414,18 +1495,18 @@ msgstr "Đã đóng hồ sơ"
 #~ msgstr "Đã tắt tiếng micro"
 
 #~ msgid ""
-#~ "The display of message sending or receiving time and the list of installed "
-#~ "emojis is enabled."
+#~ "The display of message sending or receiving time and the list of "
+#~ "installed emojis is enabled."
 #~ msgstr ""
-#~ "Chức năng hiển thị thời gian gửi/nhận tin nhắn và danh sách biểu tượng cảm "
-#~ "xúc đã cài đặt được bật."
+#~ "Chức năng hiển thị thời gian gửi/nhận tin nhắn và danh sách biểu tượng "
+#~ "cảm xúc đã cài đặt được bật."
 
 #~ msgid ""
-#~ "The display of message sending or receiving time and the list of installed "
-#~ "emojis is  disabled."
+#~ "The display of message sending or receiving time and the list of "
+#~ "installed emojis is  disabled."
 #~ msgstr ""
-#~ "Chức năng hiển thị thời gian gửi/nhận tin nhắn và danh sách biểu tượng cảm "
-#~ "xúc đã cài đặt đã tắt."
+#~ "Chức năng hiển thị thời gian gửi/nhận tin nhắn và danh sách biểu tượng "
+#~ "cảm xúc đã cài đặt đã tắt."
 
 #~ msgid "Microphone button not found"
 #~ msgstr "Không tìm thấy nút micro"
@@ -1440,9 +1521,9 @@ msgstr "Đã đóng hồ sơ"
 #~ "Press \"Decline call\" button  if there is an incoming call, \"End call\" "
 #~ "button if a call is in progress or leave voice chat if it is active."
 #~ msgstr ""
-#~ "Nhấn nút \"Từ chối cuộc gọi\" nếu có cuộc gọi đến, nút \"Kết thúc cuộc gọi\""
-#~ " nếu cuộc gọi đang diễn ra, hoặc rời khỏi trò chuyện thoại nếu đang hoạt "
-#~ "động."
+#~ "Nhấn nút \"Từ chối cuộc gọi\" nếu có cuộc gọi đến, nút \"Kết thúc cuộc "
+#~ "gọi\" nếu cuộc gọi đang diễn ra, hoặc rời khỏi trò chuyện thoại nếu đang "
+#~ "hoạt động."
 
 #~ msgid ""
 #~ "Announce the phrases \"Administrator\" and \"Owner\" on messages in "
@@ -1452,78 +1533,119 @@ msgstr "Đã đóng hồ sơ"
 #~ "cộng đồng"
 
 #~ msgid ""
-#~ "During a call, announce whether the microphone and camera are currently on "
-#~ "or off. When unchecked, version 5.4 behavior is used and Unigram's own fixed"
-#~ " button names are announced"
+#~ "During a call, announce whether the microphone and camera are currently "
+#~ "on or off. When unchecked, version 5.4 behavior is used and Unigram's own "
+#~ "fixed button names are announced"
 #~ msgstr ""
-#~ "Trong lúc gọi, thông báo micro và camera hiện đang bật hay tắt. Khi bỏ chọn,"
-#~ " hành vi của phiên bản 5.4 được sử dụng và tên nút cố định của Unigram sẽ "
-#~ "được thông báo"
+#~ "Trong lúc gọi, thông báo micro và camera hiện đang bật hay tắt. Khi bỏ "
+#~ "chọn, hành vi của phiên bản 5.4 được sử dụng và tên nút cố định của "
+#~ "Unigram sẽ được thông báo"
 
 #~ msgid ""
 #~ "When switching between chat folders, announce the number of unread chats "
-#~ "after the folder name. When unchecked, version 5.4 behavior is used and only"
-#~ " the folder name is announced"
+#~ "after the folder name. When unchecked, version 5.4 behavior is used and "
+#~ "only the folder name is announced"
 #~ msgstr ""
 #~ "Khi chuyển đổi giữa các thư mục trò chuyện, thông báo số cuộc trò chuyện "
 #~ "chưa đọc sau tên thư mục. Khi bỏ chọn, hành vi của phiên bản 5.4 được sử "
 #~ "dụng và chỉ tên thư mục được thông báo"
 
 #~ msgid ""
-#~ "- Space plays, opens and downloads the media of a message again in Unigram 13.0 and later, including voice messages.\n"
-#~ "- Space no longer opens stickers or link previews in Unigram 13.0.1 and later.\n"
-#~ "- Right and Left Arrow on a message with several attachments announce each photo, video, file or song again in Unigram 13.0 and later.\n"
-#~ "- Ctrl+Space now also selects chats in the chat list: the first press starts selection mode from the chat's context menu, and each press after that selects or unselects the focused chat.\n"
-#~ "- Alt+Shift+M is a new shortcut that opens Unigram's settings in Unigram 13.1 and later and moves the focus to the top of the settings."
+#~ "- Space plays, opens and downloads the media of a message again in "
+#~ "Unigram 13.0 and later, including voice messages.\n"
+#~ "- Space no longer opens stickers or link previews in Unigram 13.0.1 and "
+#~ "later.\n"
+#~ "- Right and Left Arrow on a message with several attachments announce "
+#~ "each photo, video, file or song again in Unigram 13.0 and later.\n"
+#~ "- Ctrl+Space now also selects chats in the chat list: the first press "
+#~ "starts selection mode from the chat's context menu, and each press after "
+#~ "that selects or unselects the focused chat.\n"
+#~ "- Alt+Shift+M is a new shortcut that opens Unigram's settings in Unigram "
+#~ "13.1 and later and moves the focus to the top of the settings."
 #~ msgstr ""
-#~ "- Phím Space lại phát, mở và tải xuống phương tiện của tin nhắn trong Unigram 13.0 trở lên, kể cả tin nhắn thoại.\n"
-#~ "- Phím Space không còn mở nhãn dán hay bản xem trước liên kết trong Unigram 13.0.1 trở lên.\n"
-#~ "- Phím mũi tên phải và trái trên tin nhắn có nhiều tệp đính kèm lại đọc từng ảnh, video, tệp hoặc bài hát trong Unigram 13.0 trở lên.\n"
-#~ "- Ctrl+Space giờ cũng chọn cuộc trò chuyện trong danh sách cuộc trò chuyện: lần nhấn đầu tiên bật chế độ chọn từ menu ngữ cảnh của cuộc trò chuyện, và mỗi lần nhấn sau đó sẽ chọn hoặc bỏ chọn cuộc trò chuyện đang có tiêu điểm.\n"
-#~ "- Phím tắt mới Alt+Shift+M mở cài đặt Unigram trong Unigram 13.1 trở lên và chuyển tiêu điểm lên đầu phần cài đặt."
+#~ "- Phím Space lại phát, mở và tải xuống phương tiện của tin nhắn trong "
+#~ "Unigram 13.0 trở lên, kể cả tin nhắn thoại.\n"
+#~ "- Phím Space không còn mở nhãn dán hay bản xem trước liên kết trong "
+#~ "Unigram 13.0.1 trở lên.\n"
+#~ "- Phím mũi tên phải và trái trên tin nhắn có nhiều tệp đính kèm lại đọc "
+#~ "từng ảnh, video, tệp hoặc bài hát trong Unigram 13.0 trở lên.\n"
+#~ "- Ctrl+Space giờ cũng chọn cuộc trò chuyện trong danh sách cuộc trò "
+#~ "chuyện: lần nhấn đầu tiên bật chế độ chọn từ menu ngữ cảnh của cuộc trò "
+#~ "chuyện, và mỗi lần nhấn sau đó sẽ chọn hoặc bỏ chọn cuộc trò chuyện đang "
+#~ "có tiêu điểm.\n"
+#~ "- Phím tắt mới Alt+Shift+M mở cài đặt Unigram trong Unigram 13.1 trở lên "
+#~ "và chuyển tiêu điểm lên đầu phần cài đặt."
 
 #~ msgid "Belarus"
 #~ msgstr "Tiếng Belarus"
 
 #~ msgid ""
-#~ "- Alt+M opens the navigation menu again in Unigram 13.1 and later, where the menu button opens a menu instead of the side pane.\n"
-#~ "- Ctrl+Space selects and unselects messages again in Unigram's selection mode, the way Space does in Unigram 13.1.1. In selection mode, Space and Enter on a message also select or unselect it instead of playing its media or replying to it.\n"
+#~ "- Alt+M opens the navigation menu again in Unigram 13.1 and later, where "
+#~ "the menu button opens a menu instead of the side pane.\n"
+#~ "- Ctrl+Space selects and unselects messages again in Unigram's selection "
+#~ "mode, the way Space does in Unigram 13.1.1. In selection mode, Space and "
+#~ "Enter on a message also select or unselect it instead of playing its "
+#~ "media or replying to it.\n"
 #~ "- Updated compatibility for NVDA 2026.3.\n"
 #~ "- Updated the Polish and Vietnamese translations."
 #~ msgstr ""
-#~ "- Alt+M lại mở được menu điều hướng trong Unigram 13.1 trở lên, nơi nút menu mở một menu thay vì ngăn bên.\n"
-#~ "- Ctrl+Space lại chọn và bỏ chọn tin nhắn trong chế độ chọn của Unigram, giống như phím Space trong Unigram 13.1.1. Trong chế độ chọn, phím Space và Enter trên một tin nhắn cũng chọn hoặc bỏ chọn tin nhắn đó thay vì phát nội dung đa phương tiện hoặc trả lời tin nhắn.\n"
+#~ "- Alt+M lại mở được menu điều hướng trong Unigram 13.1 trở lên, nơi nút "
+#~ "menu mở một menu thay vì ngăn bên.\n"
+#~ "- Ctrl+Space lại chọn và bỏ chọn tin nhắn trong chế độ chọn của Unigram, "
+#~ "giống như phím Space trong Unigram 13.1.1. Trong chế độ chọn, phím Space "
+#~ "và Enter trên một tin nhắn cũng chọn hoặc bỏ chọn tin nhắn đó thay vì "
+#~ "phát nội dung đa phương tiện hoặc trả lời tin nhắn.\n"
 #~ "- Đã cập nhật khả năng tương thích với NVDA 2026.3.\n"
 #~ "- Đã cập nhật bản dịch tiếng Ba Lan và tiếng Việt."
 
 #~ msgid ""
-#~ "- When \"Automatically move focus to the chat list when Unigram starts\" is on, the focus now stays in a popup that Unigram shows as it starts, such as a request to join a group, instead of moving to the chat list behind it.\n"
+#~ "- When \"Automatically move focus to the chat list when Unigram starts\" "
+#~ "is on, the focus now stays in a popup that Unigram shows as it starts, "
+#~ "such as a request to join a group, instead of moving to the chat list "
+#~ "behind it.\n"
 #~ "- Updated the Vietnamese translation."
 #~ msgstr ""
-#~ "- Khi bật tùy chọn \"Tự động di chuyển tiêu điểm đến danh sách cuộc trò chuyện khi Unigram khởi động\", tiêu điểm giờ sẽ ở lại trong cửa sổ bật lên mà Unigram hiển thị khi khởi động, chẳng hạn như yêu cầu tham gia một nhóm, thay vì chuyển đến danh sách cuộc trò chuyện phía sau.\n"
+#~ "- Khi bật tùy chọn \"Tự động di chuyển tiêu điểm đến danh sách cuộc trò "
+#~ "chuyện khi Unigram khởi động\", tiêu điểm giờ sẽ ở lại trong cửa sổ bật "
+#~ "lên mà Unigram hiển thị khi khởi động, chẳng hạn như yêu cầu tham gia một "
+#~ "nhóm, thay vì chuyển đến danh sách cuộc trò chuyện phía sau.\n"
 #~ "- Đã cập nhật bản dịch tiếng Việt."
 
 #~ msgid "Explanation"
 #~ msgstr "Explanation"
 
 #~ msgid ""
-#~ "- Fixed NVDA errors with the Unigram WinUI 3 beta each time you switched back to Unigram or typed with an input method (IME).\n"
-#~ "- UnigramPlus no longer interferes with focus announcements in Telegram Desktop when the Telegram Desktop add-on is not installed.\n"
-#~ "- Removed the notification when a voice or video message recording is canceled: Unigram 13.0 and later announce it themselves, so it is no longer heard twice.\n"
+#~ "- Fixed NVDA errors with the Unigram WinUI 3 beta each time you switched "
+#~ "back to Unigram or typed with an input method (IME).\n"
+#~ "- UnigramPlus no longer interferes with focus announcements in Telegram "
+#~ "Desktop when the Telegram Desktop add-on is not installed.\n"
+#~ "- Removed the notification when a voice or video message recording is "
+#~ "canceled: Unigram 13.0 and later announce it themselves, so it is no "
+#~ "longer heard twice.\n"
 #~ "- Updated the Polish and Vietnamese translations."
 #~ msgstr ""
-#~ "- Đã sửa lỗi NVDA trong bản beta WinUI 3 của Unigram, xảy ra mỗi khi quay lại Unigram hoặc gõ bằng bộ gõ (IME).\n"
-#~ "- UnigramPlus không còn can thiệp vào việc đọc tiêu điểm trong Telegram Desktop khi chưa cài tiện ích Telegram Desktop.\n"
-#~ "- Đã gỡ bỏ thông báo khi hủy ghi âm tin nhắn thoại hoặc tin nhắn video: Unigram 13.0 trở lên tự thông báo việc này, nên nó không còn được thông báo hai lần nữa.\n"
+#~ "- Đã sửa lỗi NVDA trong bản beta WinUI 3 của Unigram, xảy ra mỗi khi quay "
+#~ "lại Unigram hoặc gõ bằng bộ gõ (IME).\n"
+#~ "- UnigramPlus không còn can thiệp vào việc đọc tiêu điểm trong Telegram "
+#~ "Desktop khi chưa cài tiện ích Telegram Desktop.\n"
+#~ "- Đã gỡ bỏ thông báo khi hủy ghi âm tin nhắn thoại hoặc tin nhắn video: "
+#~ "Unigram 13.0 trở lên tự thông báo việc này, nên nó không còn được thông "
+#~ "báo hai lần nữa.\n"
 #~ "- Đã cập nhật bản dịch tiếng Ba Lan và tiếng Việt."
 
 #~ msgid ""
-#~ "- Removed the call duration workaround: Unigram 12.10 and later announce a call message's duration themselves, so it is no longer announced twice.\n"
-#~ "- Fixed the add-on failing to start on older NVDA versions that do not provide the utils.security module.\n"
+#~ "- Removed the call duration workaround: Unigram 12.10 and later announce "
+#~ "a call message's duration themselves, so it is no longer announced "
+#~ "twice.\n"
+#~ "- Fixed the add-on failing to start on older NVDA versions that do not "
+#~ "provide the utils.security module.\n"
 #~ "- Updated the Vietnamese translation."
 #~ msgstr ""
-#~ "- Đã gỡ bỏ giải pháp tạm thời cho thời lượng cuộc gọi: Unigram 12.10 trở lên tự thông báo thời lượng của tin nhắn cuộc gọi, nên nó không còn được thông báo hai lần nữa.\n"
-#~ "- Đã sửa lỗi tiện ích không khởi động được trên các phiên bản NVDA cũ không có mô-đun utils.security.\n"
+#~ "- Đã gỡ bỏ giải pháp tạm thời cho thời lượng cuộc gọi: Unigram 12.10 trở "
+#~ "lên tự thông báo thời lượng của tin nhắn cuộc gọi, nên nó không còn được "
+#~ "thông báo hai lần nữa.\n"
+#~ "- Đã sửa lỗi tiện ích không khởi động được trên các phiên bản NVDA cũ "
+#~ "không có mô-đun utils.security.\n"
 #~ "- Đã cập nhật bản dịch tiếng Việt."
 
 #~ msgid "- NVDA+Alt+V displays the UnigramPlus version on a new line."
@@ -1533,37 +1655,74 @@ msgstr "Đã đóng hồ sơ"
 #~ "- Restored folder-switch announcements with a nonzero unread count while "
 #~ "retaining the file-transfer progress tracker safeguards."
 #~ msgstr ""
-#~ "- Khôi phục thông báo chuyển đổi thư mục khi có số tin nhắn chưa đọc khác 0,"
-#~ " đồng thời vẫn giữ nguyên các biện pháp bảo vệ trình theo dõi tiến trình "
-#~ "truyền tệp."
+#~ "- Khôi phục thông báo chuyển đổi thư mục khi có số tin nhắn chưa đọc khác "
+#~ "0, đồng thời vẫn giữ nguyên các biện pháp bảo vệ trình theo dõi tiến "
+#~ "trình truyền tệp."
 
 #~ msgid ""
-#~ "- Updated the shortcut lists from the current Unigram source and identified "
-#~ "built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
+#~ "- Updated the shortcut lists from the current Unigram source and "
+#~ "identified built-in shortcuts not yet listed in Unigram's official "
+#~ "Shortcuts.md."
 #~ msgstr ""
-#~ "- Cập nhật danh sách phím tắt từ mã nguồn Unigram hiện tại và xác định các "
-#~ "phím tắt tích hợp sẵn chưa được liệt kê trong tệp Shortcuts.md chính thức "
-#~ "của Unigram."
+#~ "- Cập nhật danh sách phím tắt từ mã nguồn Unigram hiện tại và xác định "
+#~ "các phím tắt tích hợp sẵn chưa được liệt kê trong tệp Shortcuts.md chính "
+#~ "thức của Unigram."
 
 #~ msgid ""
-#~ "- Ctrl+Shift+R is a new shortcut that moves the focus to the record button and switches it between voice and video messages.\n"
-#~ "- Removed Alt+P and Alt+E: use Unigram's own Ctrl+Shift+Space to play or pause the audio player in Unigram 13.0 and later, and Ctrl+Shift+W to close it in Unigram 11.14.1 and later.\n"
-#~ "- The \"Attach file\" shortcut is now Alt+Shift+A, because Unigram 13.0 and later use Ctrl+Shift+A to play the previous voice message or song in the audio player.\n"
-#~ "- The \"Interface language in Unigram\" list now has Portuguese (Brazil), Portuguese (Portugal) and Nepali, and a Portuguese choice saved before carries over.\n"
-#~ "- In Unigram 13.0 and later, a message whose file is downloading or uploading again starts with how far it is, such as \"5.0 / 50.0 MB\", or with a percentage for photos and streamed videos.\n"
-#~ "- The progress of a download started with Space is announced while the focus stays on the message, and the file transfer progress interval now counts from the last percentage announced.\n"
-#~ "- In Unigram 13.3 and later, Space on a message goes to Unigram, which plays or opens its media itself and opens the link of a link preview; UnigramPlus still handles Space on albums and round video messages.\n"
-#~ "- The message edit field is now announced with the chat or forum topic the message will be sent to, such as \"Message to Alice\"; this can be turned off in the UnigramPlus settings.\n"
-#~ "- Alt+M (navigation menu), Alt+Shift+M (Unigram settings), Alt+1 in the settings and other shortcuts that look for Unigram's buttons, such as Ctrl+Shift+R and Alt+Shift+A, now also work in Unigram 13.3 and later.\n"
+#~ "- Ctrl+Shift+R is a new shortcut that moves the focus to the record "
+#~ "button and switches it between voice and video messages.\n"
+#~ "- Removed Alt+P and Alt+E: use Unigram's own Ctrl+Shift+Space to play or "
+#~ "pause the audio player in Unigram 13.0 and later, and Ctrl+Shift+W to "
+#~ "close it in Unigram 11.14.1 and later.\n"
+#~ "- The \"Attach file\" shortcut is now Alt+Shift+A, because Unigram 13.0 "
+#~ "and later use Ctrl+Shift+A to play the previous voice message or song in "
+#~ "the audio player.\n"
+#~ "- The \"Interface language in Unigram\" list now has Portuguese (Brazil), "
+#~ "Portuguese (Portugal) and Nepali, and a Portuguese choice saved before "
+#~ "carries over.\n"
+#~ "- In Unigram 13.0 and later, a message whose file is downloading or "
+#~ "uploading again starts with how far it is, such as \"5.0 / 50.0 MB\", or "
+#~ "with a percentage for photos and streamed videos.\n"
+#~ "- The progress of a download started with Space is announced while the "
+#~ "focus stays on the message, and the file transfer progress interval now "
+#~ "counts from the last percentage announced.\n"
+#~ "- In Unigram 13.3 and later, Space on a message goes to Unigram, which "
+#~ "plays or opens its media itself and opens the link of a link preview; "
+#~ "UnigramPlus still handles Space on albums and round video messages.\n"
+#~ "- The message edit field is now announced with the chat or forum topic "
+#~ "the message will be sent to, such as \"Message to Alice\"; this can be "
+#~ "turned off in the UnigramPlus settings.\n"
+#~ "- Alt+M (navigation menu), Alt+Shift+M (Unigram settings), Alt+1 in the "
+#~ "settings and other shortcuts that look for Unigram's buttons, such as "
+#~ "Ctrl+Shift+R and Alt+Shift+A, now also work in Unigram 13.3 and later.\n"
 #~ "- Updated the Polish and Vietnamese translations."
 #~ msgstr ""
-#~ "- Ctrl+Shift+R là phím tắt mới, đưa tiêu điểm đến nút ghi âm và chuyển nút này giữa tin nhắn thoại và tin nhắn video.\n"
-#~ "- Đã gỡ bỏ Alt+P và Alt+E: hãy dùng phím tắt riêng của Unigram, Ctrl+Shift+Space để phát hoặc tạm dừng trình phát âm thanh trong Unigram 13.0 trở lên, và Ctrl+Shift+W để đóng nó trong Unigram 11.14.1 trở lên.\n"
-#~ "- Phím tắt \"Đính kèm tệp\" giờ là Alt+Shift+A, vì Unigram 13.0 trở lên dùng Ctrl+Shift+A để phát tin nhắn thoại hoặc bài hát trước đó trong trình phát âm thanh.\n"
-#~ "- Danh sách \"Ngôn ngữ giao diện trong Unigram\" giờ có Tiếng Bồ Đào Nha (Brazil), Tiếng Bồ Đào Nha (Bồ Đào Nha) và Tiếng Nepal, và lựa chọn tiếng Bồ Đào Nha đã lưu trước đó vẫn được giữ.\n"
-#~ "- Trong Unigram 13.0 trở lên, tin nhắn có tệp đang được tải xuống hoặc tải lên lại bắt đầu bằng tiến trình, chẳng hạn \"5.0 / 50.0 MB\", hoặc bằng phần trăm đối với ảnh và video phát trực tuyến.\n"
-#~ "- Tiến trình tải xuống bắt đầu bằng phím Space được thông báo trong khi tiêu điểm vẫn ở trên tin nhắn, và khoảng thông báo tiến trình truyền tệp giờ được tính từ phần trăm được thông báo gần nhất.\n"
-#~ "- Trong Unigram 13.3 trở lên, phím Space trên tin nhắn được để cho Unigram, vốn tự phát hoặc mở phương tiện của tin nhắn và mở liên kết của bản xem trước liên kết; UnigramPlus vẫn xử lý phím Space trên album và tin nhắn video tròn.\n"
-#~ "- Ô soạn tin nhắn giờ được thông báo kèm cuộc trò chuyện hoặc chủ đề diễn đàn mà tin nhắn sẽ được gửi đến, chẳng hạn \"Nhắn tin cho Alice\"; có thể tắt tính năng này trong cài đặt UnigramPlus.\n"
-#~ "- Alt+M (menu điều hướng), Alt+Shift+M (cài đặt Unigram), Alt+1 trong phần cài đặt và các phím tắt khác tìm các nút của Unigram, như Ctrl+Shift+R và Alt+Shift+A, nay cũng hoạt động trong Unigram 13.3 trở lên.\n"
+#~ "- Ctrl+Shift+R là phím tắt mới, đưa tiêu điểm đến nút ghi âm và chuyển "
+#~ "nút này giữa tin nhắn thoại và tin nhắn video.\n"
+#~ "- Đã gỡ bỏ Alt+P và Alt+E: hãy dùng phím tắt riêng của Unigram, "
+#~ "Ctrl+Shift+Space để phát hoặc tạm dừng trình phát âm thanh trong Unigram "
+#~ "13.0 trở lên, và Ctrl+Shift+W để đóng nó trong Unigram 11.14.1 trở lên.\n"
+#~ "- Phím tắt \"Đính kèm tệp\" giờ là Alt+Shift+A, vì Unigram 13.0 trở lên "
+#~ "dùng Ctrl+Shift+A để phát tin nhắn thoại hoặc bài hát trước đó trong "
+#~ "trình phát âm thanh.\n"
+#~ "- Danh sách \"Ngôn ngữ giao diện trong Unigram\" giờ có Tiếng Bồ Đào Nha "
+#~ "(Brazil), Tiếng Bồ Đào Nha (Bồ Đào Nha) và Tiếng Nepal, và lựa chọn tiếng "
+#~ "Bồ Đào Nha đã lưu trước đó vẫn được giữ.\n"
+#~ "- Trong Unigram 13.0 trở lên, tin nhắn có tệp đang được tải xuống hoặc "
+#~ "tải lên lại bắt đầu bằng tiến trình, chẳng hạn \"5.0 / 50.0 MB\", hoặc "
+#~ "bằng phần trăm đối với ảnh và video phát trực tuyến.\n"
+#~ "- Tiến trình tải xuống bắt đầu bằng phím Space được thông báo trong khi "
+#~ "tiêu điểm vẫn ở trên tin nhắn, và khoảng thông báo tiến trình truyền tệp "
+#~ "giờ được tính từ phần trăm được thông báo gần nhất.\n"
+#~ "- Trong Unigram 13.3 trở lên, phím Space trên tin nhắn được để cho "
+#~ "Unigram, vốn tự phát hoặc mở phương tiện của tin nhắn và mở liên kết của "
+#~ "bản xem trước liên kết; UnigramPlus vẫn xử lý phím Space trên album và "
+#~ "tin nhắn video tròn.\n"
+#~ "- Ô soạn tin nhắn giờ được thông báo kèm cuộc trò chuyện hoặc chủ đề diễn "
+#~ "đàn mà tin nhắn sẽ được gửi đến, chẳng hạn \"Nhắn tin cho Alice\"; có thể "
+#~ "tắt tính năng này trong cài đặt UnigramPlus.\n"
+#~ "- Alt+M (menu điều hướng), Alt+Shift+M (cài đặt Unigram), Alt+1 trong "
+#~ "phần cài đặt và các phím tắt khác tìm các nút của Unigram, như "
+#~ "Ctrl+Shift+R và Alt+Shift+A, nay cũng hoạt động trong Unigram 13.3 trở "
+#~ "lên.\n"
 #~ "- Đã cập nhật bản dịch tiếng Ba Lan và tiếng Việt."
