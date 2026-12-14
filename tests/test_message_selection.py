@@ -330,12 +330,17 @@ def test_the_announcement_is_dropped_when_the_focus_moves_on():
 	assert toggle.instance._selection_toggle is None
 
 
-def _message_item_class(app):
+def _message_item_class(app, comments=None):
 	class Base:
 		def event_stateChange(self):
 			app.reported.append(self)
 
-	namespace = {"Base": Base, "icons_from_context_menu": {"edit": "edit", "reply": "reply"}}
+	namespace = {
+		"Base": Base,
+		"icons_from_context_menu": {"edit": "edit", "reply": "reply"},
+		"_comments_button_of": lambda obj: comments,
+		"_open_comments": lambda app_arg, button, post=None: app.calls.append(("comments", button, post)),
+	}
 	methods = _class_methods(
 		"Message_list_item",
 		["script_edit_message", "script_reply_to_message", "event_stateChange"],
@@ -406,3 +411,74 @@ def test_other_messages_keep_their_state_announcements_during_a_toggle():
 	other.event_stateChange()
 
 	assert app.reported == [other]
+
+
+def test_enter_opens_the_channel_post_comments_instead_of_the_reply_menu():
+	app = _app(selection_mode=False)
+	button = SimpleNamespace(name="3 comments")
+	item = _message_item_class(app, comments=button)
+
+	item.script_reply_to_message(SimpleNamespace(send=lambda: None))
+
+	assert app.calls == [("comments", button, item)]
+
+
+def _script_gestures(class_name, method_name):
+	cls = next(
+		node for node in _module().body
+		if isinstance(node, ast.ClassDef) and node.name == class_name
+	)
+	method = next(
+		node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == method_name
+	)
+	decorator = next(node for node in method.decorator_list if isinstance(node, ast.Call))
+	for keyword in decorator.keywords:
+		if keyword.arg in ("gesture", "gestures"):
+			if isinstance(keyword.value, ast.Constant):
+				return [keyword.value.value]
+			return [element.value for element in keyword.value.elts]
+	return []
+
+
+def test_reply_answers_enter_and_numpad_enter():
+	assert _script_gestures("Message_list_item", "script_reply_to_message") == [
+		"kb:enter",
+		"kb:numpadEnter",
+	]
+
+
+def _is_message_row_lookup():
+	return _load_functions(["_is_message_row"], {"Role": SimpleNamespace(LISTITEM="listItem")})[
+		"_is_message_row"
+	]
+
+
+def _row(automation_id="", role="listItem", parent=None):
+	return SimpleNamespace(UIAAutomationId=automation_id, role=role, parent=parent, children=[])
+
+
+def test_a_unigram_12_8_message_row_is_found_by_the_message_list():
+	"""Unigram 12.8 leaves the row's automation id empty, so only the structure tells it apart."""
+	is_message_row = _is_message_row_lookup()
+	messages = _row("Messages", role="list")
+	row_container = _row(parent=messages)
+	row = _row(parent=row_container)
+
+	assert is_message_row(row)
+	assert not is_message_row(row_container)
+	assert not is_message_row(_row(parent=_row("ChatsList", role="list")))
+	# Unigram 13 names the row itself
+	assert is_message_row(_row("Message_item"))
+
+
+def test_opening_comments_remembers_the_post_for_escape():
+	post = SimpleNamespace(name="A post title\nbody", positionInfo={"indexInGroup": 4})
+	app = SimpleNamespace(get_caret_position=lambda: "caret")
+
+	_remember = _load_functions(["_remember_comments_origin"], {})["_remember_comments_origin"]
+	_remember(app, post)
+
+	assert app.last_message_before_comments is post
+	assert app.comments_message_index == 4
+	assert app.comments_message_text == "A post title"
+	assert app.comments_message_caret_position == "caret"

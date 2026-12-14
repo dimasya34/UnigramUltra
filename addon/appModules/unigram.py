@@ -1308,6 +1308,111 @@ class Audio_and_video_button:
         self.bindGesture("kb:Enter", "enter")
 
 
+# Words in the name of the button that opens a channel post's comments, where Unigram has no
+# "Thread" link (the Russian mod's list, plus English and Ukrainian). The add-on's own word for
+# comments is added too, so a translated build matches as well.
+_COMMENTS_BUTTON_WORDS = ("comment", "коммент", "коментар")
+
+
+def _comments_button_words():
+    words = _COMMENTS_BUTTON_WORDS
+    try:
+        localized = _("Comments").lower()
+    except Exception:
+        return words
+    return words if localized in words else words + (localized,)
+
+
+def _is_message_row(obj):
+    """A message row. Unigram 13.x names it "Message_item"; Unigram 12.8 leaves the automation id
+    empty, and the row is then a list item inside the message list's list item."""
+    try:
+        if obj.UIAAutomationId == "Message_item":
+            return True
+        if obj.role != Role.LISTITEM:
+            return False
+        parent = obj.parent
+        if parent is None or getattr(parent, "role", None) != Role.LISTITEM:
+            return False
+        return getattr(getattr(parent, "parent", None), "UIAAutomationId", "") == "Messages"
+    except Exception:
+        return False
+
+
+def _replied_message_of(obj):
+    """The quoted message block of a reply, or None when the message is not a reply."""
+    try:
+        for item in obj.children:
+            if item.UIAAutomationId == "Reply":
+                # Unigram can keep the text in a child of the quote block
+                if not item.name:
+                    child = item.firstChild
+                    if child is not None:
+                        return child
+                return item
+    except Exception:
+        pass
+    return None
+
+
+def _comments_button_of(obj):
+    """The link or button under a channel post that opens its comments."""
+    try:
+        children = list(obj.children)
+    except Exception:
+        return None
+    for item in reversed(children):
+        try:
+            if item.role == Role.LINK and item.UIAAutomationId == "Thread":
+                return item
+            if (
+                item.role == Role.BUTTON
+                and item.UIAAutomationId == "ActionButton"
+                and any(word in (item.name or "").lower() for word in _comments_button_words())
+            ):
+                return item
+        except Exception:
+            continue
+    return None
+
+
+def _remember_comments_origin(app, post):
+    """Keep the post that opens the comments, so Escape returns the focus to it, as Ctrl+Alt+C does."""
+    app.last_message_before_comments = post
+    position_info = getattr(post, "positionInfo", None)
+    app.comments_message_index = position_info["indexInGroup"] if position_info and "indexInGroup" in position_info else None
+    app.comments_message_text = post.name.split("\n")[0][:100] if post.name else None
+    app.comments_message_caret_position = app.get_caret_position() if hasattr(app, "get_caret_position") else None
+
+
+def _open_comments(app, comments, post=None):
+    """Announce the comments button, press it, then put the focus in the new comment field."""
+    if post is not None:
+        _remember_comments_origin(app, post)
+    try:
+        message(comments.name)
+    except Exception:
+        pass
+    comments.doAction()
+
+    def focus_comment_field():
+        # A fresh search: the saved field may belong to the chat the comments are opened from
+        try:
+            box = next(
+                (item for item in reversed(app.getElements()) if item.role == Role.EDITABLETEXT and item.UIAAutomationId == "TextField"),
+                None,
+            )
+        except Exception:
+            return
+        if box is not None:
+            try:
+                box.setFocus()
+            except Exception:
+                pass
+
+    core.callLater(300, focus_comment_field)
+
+
 class Message_list_item(ListItem):
     selected_media = -1
     media = None
@@ -1328,9 +1433,7 @@ class Message_list_item(ListItem):
         if self.selected_media > 0:
             self.script_next_media(gesture, True)
             return
-        answer = next((item for item in self.children if item.UIAAutomationId == "Reply"), None)
-        if answer and answer.name == "":
-            answer = answer.firstChild
+        answer = _replied_message_of(self)
         if scriptHandler.getLastScriptRepeatCount() == 0 and answer: message(answer.name)
         elif scriptHandler.getLastScriptRepeatCount() == 1 and answer: answer.doAction()
 
@@ -1363,10 +1466,7 @@ class Message_list_item(ListItem):
         targetButton = next((item for item in reversed(self.children) if item.role == Role.LINK and item.UIAAutomationId == "Thread"), False)
         if targetButton:
             # Save the current message to return focus later
-            self.appModule.last_message_before_comments = self
-            self.appModule.comments_message_index = self.positionInfo["indexInGroup"] if hasattr(self, "positionInfo") and "indexInGroup" in self.positionInfo else None
-            self.appModule.comments_message_text = self.name.split('\n')[0][:100] if self.name else None
-            self.appModule.comments_message_caret_position = self.appModule.get_caret_position() if hasattr(self.appModule, 'get_caret_position') else None
+            _remember_comments_origin(self.appModule, self)
             targetButton.doAction()
         else: 
             # TRANSLATORS: Message spoken when button to open comments is not found
@@ -1387,12 +1487,18 @@ class Message_list_item(ListItem):
     @script(
         # TRANSLATORS: Input help message for replying to a message
         description=_("Reply to message"),
-        gesture="kb:enter"
+        gestures=["kb:enter", "kb:numpadEnter"]
     )
     def script_reply_to_message(self, gesture):
         if self.appModule._is_message_selection_mode(self):
             # In selection mode Enter selects or unselects the message, as Space does in Unigram
             self.appModule._toggle_selection(self)
+            return
+        # A channel post has no message field: Enter opens its comments, as in UnigramPlusRussianMod.
+        # The button itself is the signal, so Enter does not scan the window for a message field first
+        comments = _comments_button_of(self)
+        if comments is not None:
+            _open_comments(self.appModule, comments, self)
             return
         self.appModule.activate_option_for_menu((icons_from_context_menu["reply"]), "Messages")
 
@@ -1498,6 +1604,7 @@ class Message_list_item(ListItem):
         "kb:leftArrow": "voice_answer",
         "kb:backspace": "edit_message",
         "kb:enter": "reply_to_message",
+        "kb:numpadEnter": "reply_to_message",
     }
 
 
@@ -2492,10 +2599,7 @@ class AppModule(appModuleHandler.AppModule):
 
 
     def is_message_object(self, obj):
-        try:
-            if obj.UIAAutomationId == "Message_item": return True
-            else: return False
-        except: return False
+        return _is_message_row(obj)
 
     @script(
         # TRANSLATORS: Input help message for changing voice message playback speed
@@ -4690,6 +4794,11 @@ class AppModule(appModuleHandler.AppModule):
                 elif obj.name.startswith("forumTopic {"):
                     # A forum topic cell (Unigram 12.x topic list) is not a message (from PR #18)
                     return
+                if _is_message_row(obj):
+                    # Unigram 12.8 leaves the row's automation id empty, so the keywords below never
+                    # match it and the row got no message class at all
+                    clsList.insert(0, Message_list_item)
+                    return
                 # We check whether the element contains phrases that will help us identify it as a message
                 keywords = keywordsInMessages.get(conf.get("lang"), keywordsInMessages["en"])
                 name = obj.name[-200:]
@@ -4697,7 +4806,11 @@ class AppModule(appModuleHandler.AppModule):
                 # so a shared field on the app module would be overwritten by other list items (e.g. media in a message)
                 obj.sender_message = "received" if keywords[3] in name else "send" if keywords[2] in name else ""
                 obj.end_text = name
-                if obj.sender_message or (parent.role == Role.LISTITEM and parent.location.width > 800):
+                if _is_message_row(obj):
+                    # Unigram 12.8 leaves the row's automation id empty and its name has no sender
+                    # keyword either, so the list structure is the only signal (from PR #3)
+                    clsList.insert(0, Message_list_item)
+                elif obj.sender_message or (parent.role == Role.LISTITEM and parent.location.width > 800):
                     # Unigram 12.10.1+: Saved Messages topic rows also contain "Sent at"; only rows inside
                     # a chat's "Messages" list are messages (from PR #18). None (unreadable) keeps the old behavior.
                     if _has_ancestor_with_automation_id(obj, "Messages") is not False:

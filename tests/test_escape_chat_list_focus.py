@@ -19,7 +19,10 @@ class FakeUIA(SimpleNamespace):
 
 
 def _namespace(focus=None):
-	nodes = [n for n in SOURCE.body if isinstance(n, ast.FunctionDef) and n.name == "_relative"]
+	nodes = [
+		n for n in SOURCE.body
+		if isinstance(n, ast.FunctionDef) and n.name in ("_relative", "_is_message_row")
+	]
 	app = next(n for n in SOURCE.body if isinstance(n, ast.ClassDef) and n.name == "AppModule")
 	wanted = ("event_gainFocus", "_restore_chat_list_focus", "script_action_escape_key", "is_message_object")
 	nodes += [n for n in app.body if isinstance(n, ast.FunctionDef) and n.name in wanted]
