@@ -91,6 +91,8 @@ spec = (
     "voiceMessageRecordingIndicator = string(default='audio')",
     "voicingPerformanceIndicators = string(default='upload_download')",
     "fileTransferProgressInterval = integer(default=1, min=1, max=100)",
+    # Play NVDA's progress tone together with each announced percentage.
+    "play_progress_sound = boolean(default=True)",
     "audioPlaybackWhenDeleted = boolean(default=False)",
     "confirmation_at_deletion = boolean(default=False)",
     "actionDescriptionForLinks = boolean(default=True)",
@@ -135,6 +137,30 @@ spec = (
 class cnf:
     CONFIG_FILENAME = "UnigramUltra.ini"
     LEGACY_CONFIG_FILENAME = "UnigramPlus.ini"
+    # The type of each boolean and integer setting, read from the spec once.
+    _SPEC_TYPES = None
+
+    @classmethod
+    def _spec_types(cls):
+        """The type each non-string setting has, taken from the spec above.
+
+        ConfigObj can hand a value back as a string ("False" is true in an if),
+        which the settings panel then refuses, so every value is put back into
+        its Python type on load.
+        """
+        if cls._SPEC_TYPES is None:
+            types = {}
+            for line in spec:
+                name, separator, rule = line.partition("=")
+                if not separator:
+                    continue
+                rule = rule.strip()
+                if rule.startswith("boolean("):
+                    types[name.strip()] = "boolean"
+                elif rule.startswith("integer("):
+                    types[name.strip()] = "integer"
+            cls._SPEC_TYPES = types
+        return cls._SPEC_TYPES
 
     @classmethod
     def migrate_legacy_config(cls, config_dir):
@@ -159,7 +185,24 @@ class cnf:
         # been chosen. The default "upload_download" only applies where none was saved.
         self.conf.validate(validator, copy=True)
         self.conf["lang"] = migrateLanguage(self.conf.get("lang"), getDefaultLang())
+        self._coerce_types()
         self.conf.write()
+
+    def _coerce_types(self):
+        """Give every boolean and integer setting its Python type."""
+        for key, type_ in self._spec_types().items():
+            try:
+                value = self.conf[key]
+            except KeyError:
+                continue
+            if type_ == "boolean":
+                if not isinstance(value, bool):
+                    self.conf[key] = str(value).strip().lower() in ("true", "1", "yes", "on")
+            elif type_ == "integer" and not isinstance(value, int):
+                try:
+                    self.conf[key] = int(str(value).strip())
+                except (TypeError, ValueError):
+                    pass
 
     def get(self, key, default=None):
         try:
@@ -168,6 +211,14 @@ class cnf:
             return default
 
     def set(self, key, value):
+        type_ = self._spec_types().get(key)
+        if type_ == "boolean" and not isinstance(value, bool):
+            value = str(value).strip().lower() in ("true", "1", "yes", "on")
+        elif type_ == "integer" and not isinstance(value, int):
+            try:
+                value = int(value)
+            except (TypeError, ValueError):
+                pass
         self.conf[key] = value
         self.conf.write()
 

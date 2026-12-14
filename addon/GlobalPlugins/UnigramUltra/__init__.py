@@ -413,6 +413,10 @@ class UnigramUltraSettings(SettingsPanel):
         self.fileTransferProgressInterval = settingsSizerHelper.addLabeledControl(
             _("File transfer progress announcement interval (percent):"), wx.SpinCtrl, min=1, max=100)
         self.fileTransferProgressInterval.SetValue(conf.get("fileTransferProgressInterval"))
+        # TRANSLATORS: Checkbox to play NVDA's progress tone with each announced percentage
+        self.play_progress_sound = settingsSizerHelper.addItem(wx.CheckBox(
+            self, label=_("Play a sound together with each announced percentage")))
+        self.play_progress_sound.SetValue(conf.get("play_progress_sound"))
         # TRANSLATORS: Checkbox for reading URL descriptions
         self.actionDescriptionForLinks = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Read description of URLs attached to messages")))
         self.actionDescriptionForLinks.SetValue(conf.get("actionDescriptionForLinks"))
@@ -548,6 +552,7 @@ class UnigramUltraSettings(SettingsPanel):
         conf.set("autoFocusChatList", self.autoFocusChatList.IsChecked())
         conf.set("messageHeaderAtTheEnd", self.messageHeaderAtTheEnd.IsChecked())
         conf.set("fileTransferProgressInterval", self.fileTransferProgressInterval.GetValue())
+        conf.set("play_progress_sound", self.play_progress_sound.IsChecked())
         conf.set("play_end_of_chat_sound", self.play_end_of_chat_sound.IsChecked())
         conf.set("play_typing_sound", self.play_typing_sound.IsChecked())
         conf.set("voiceRecordingButtonLabel", self.get_key(self.listVoiceRecordingButtonLabel, self.voiceRecordingButtonLabel.GetStringSelection()))
