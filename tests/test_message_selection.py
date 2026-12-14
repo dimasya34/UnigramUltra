@@ -482,3 +482,60 @@ def test_opening_comments_remembers_the_post_for_escape():
 	assert app.comments_message_index == 4
 	assert app.comments_message_text == "A post title"
 	assert app.comments_message_caret_position == "caret"
+
+
+def test_open_comments_shortcut_uses_comments_button_helper():
+	triggered = []
+	button = SimpleNamespace(doAction=lambda: triggered.append("clicked"))
+	app = _app(selection_mode=False)
+	app.get_caret_position = lambda: None
+	namespace = {
+		"_comments_button_of": lambda obj: button,
+		"_remember_comments_origin": lambda app_arg, post: triggered.append(("remember", post)),
+		"message": lambda text: triggered.append(("msg", text)),
+		"_": lambda text: text,
+	}
+	_exec(_class_methods("Message_list_item", ["script_openComentars"]), namespace)
+	item = SimpleNamespace(appModule=app, name="Channel post")
+	namespace["script_openComentars"](item, SimpleNamespace())
+
+	assert triggered == [("remember", item), "clicked"]
+
+
+def test_choose_overlay_populates_sender_metadata_for_message_rows():
+	message_overlay = type("Message_list_item", (), {})
+	ns = {
+		"Role": SimpleNamespace(LISTITEM="listItem", EDITABLETEXT="editableText", BUTTON="button"),
+		"State": SimpleNamespace(SELECTED="selected"),
+		"Message_list_item": message_overlay,
+		"ChatListItem": type("ChatListItem", (), {}),
+		"EditableText": type("EditableText", (), {}),
+		"Audio_and_video_button": type("Audio_and_video_button", (), {}),
+		"keywordsInMessages": {"en": ("seen", "not seen", "Sent at", "Received at")},
+		"conf": SimpleNamespace(get=lambda key: "en" if key == "lang" else "normal"),
+		"_WINDOW_SURFACE_AUTOMATION_IDS": frozenset(),
+		"_is_message_row": _is_message_row_lookup(),
+		"_has_ancestor_with_automation_id": lambda obj, aid: True,
+		"is_recording_button": lambda candidate: False,
+	}
+	_exec(_class_methods("AppModule", ["chooseNVDAObjectOverlayClasses"]), ns)
+	chooser = ns["chooseNVDAObjectOverlayClasses"]
+
+	messages = _row("Messages", role="list")
+	row_container = _row(parent=messages)
+	obj = SimpleNamespace(
+		role="listItem",
+		name="Alice, Hello world, Received at 10:00",
+		isFocusable=True,
+		UIAAutomationId="Message_item",
+		parent=row_container,
+		states=set(),
+		children=[],
+	)
+	app = SimpleNamespace(isUnigramWindow=True, _remember_messages_button=lambda candidate: None)
+	cls_list = []
+	chooser(app, obj, cls_list)
+
+	assert cls_list == [message_overlay]
+	assert obj.sender_message == "received"
+	assert obj.end_text == obj.name

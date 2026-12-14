@@ -1463,7 +1463,7 @@ class Message_list_item(ListItem):
         gesture="kb:control+ALT+C"
     )
     def script_openComentars(self, gesture):
-        targetButton = next((item for item in reversed(self.children) if item.role == Role.LINK and item.UIAAutomationId == "Thread"), False)
+        targetButton = _comments_button_of(self)
         if targetButton:
             # Save the current message to return focus later
             _remember_comments_origin(self.appModule, self)
@@ -4793,11 +4793,6 @@ class AppModule(appModuleHandler.AppModule):
                     return
                 elif obj.name.startswith("forumTopic {"):
                     # A forum topic cell (Unigram 12.x topic list) is not a message (from PR #18)
-                    return
-                if _is_message_row(obj):
-                    # Unigram 12.8 leaves the row's automation id empty, so the keywords below never
-                    # match it and the row got no message class at all
-                    clsList.insert(0, Message_list_item)
                     return
                 # We check whether the element contains phrases that will help us identify it as a message
                 keywords = keywordsInMessages.get(conf.get("lang"), keywordsInMessages["en"])
