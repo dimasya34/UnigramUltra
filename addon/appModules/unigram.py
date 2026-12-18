@@ -22,6 +22,7 @@ import globalVars
 import threading
 import time
 import winsound
+import tones
 from nvwave import playWaveFile
 import os
 from logHandler import log
@@ -101,6 +102,9 @@ _LOCALIZED_TRANSFER_PROGRESS_RE = re.compile(
     re.IGNORECASE,
 )
 _PLAYBACK_POSITION_RE = re.compile(r"(?<![\d:])\d+(?::\d\d){1,2}\s*/\s*(\d+(?::\d\d){1,2})(?![\d:])")
+# A transfer's own percentage, as a FileButton's UIA Value holds it: "45%".
+# Persian and Arabic digits are in the class, so a translated build matches too.
+_TRANSFER_VALUE_RE = re.compile(r"^[\d۰-۹٠-٩]+(?:[.,][\d۰-۹٠-٩]+)?\s*%$")
 _BIDI_AND_DIGIT_TABLE = str.maketrans(
     "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩",
     "01234567890123456789",
@@ -453,6 +457,45 @@ def play_end_of_chat_sound():
         return True
     except Exception:
         log.debug("Could not play end-of-chat sound", exc_info=True)
+        return False
+
+def _progress_tone_range():
+    """Return the lowest and highest tone of a progress sound.
+
+    The Enhanced tones add-on places a beep in the stereo field by its pitch,
+    between its own two frequencies. Their default is 220 Hz fully on the
+    left and 1760 Hz fully on the right. Taking them from its settings keeps
+    the pitch and the place of the sound in step.
+    """
+    lowest, highest = 220.0, 1760.0
+    try:
+        import config
+        settings = config.conf["enhancedTones"]
+        lowest = float(settings["panMinHz"])
+        highest = float(settings["panMaxHz"])
+    except Exception:
+        pass
+    if lowest <= 0 or highest <= lowest * 1.01:
+        return 220.0, 1760.0
+    return lowest, highest
+
+def play_progress_sound(percentage):
+    """Play a tone for an announced percentage.
+
+    The tone is lowest at 0 percent and highest at 100 percent, on the same
+    scale that Enhanced tones uses for its stereo place: 0 percent is fully
+    on the left, 50 percent in the middle and 100 percent fully on the right.
+    """
+    if not conf.get("play_progress_sound"):
+        return False
+    try:
+        percentage = max(0, min(100, float(percentage)))
+        lowest, highest = _progress_tone_range()
+        frequency = lowest * (highest / lowest) ** (percentage / 100.0)
+        tones.beep(int(round(frequency)), 40)
+        return True
+    except Exception:
+        log.debug("Could not play the progress sound", exc_info=True)
         return False
 
 def _normalized_text(text):
@@ -865,6 +908,8 @@ class File_transfer_progress_tracking:
     _last_logged_id = None
     # A transfer button inside the focused message, with that message.
     _watched = None
+    # The focused object whose children were already searched for a transfer button.
+    _child_scan_key = None
     _candidate_automation_ids = ("Button", "Download", "Overlay")
     _candidate_roles = (Role.LINK, Role.BUTTON)
 
@@ -907,11 +952,34 @@ class File_transfer_progress_tracking:
     def _is_transfer_button(cls, obj):
         try: role = obj.role
         except Exception: return False
-        return (
-            role in cls._candidate_roles
-            and cls._get_automation_id(obj) in cls._candidate_automation_ids
+        if role not in cls._candidate_roles:
+            return False
+        if (
+            cls._get_automation_id(obj) in cls._candidate_automation_ids
             and cls._is_inside_messages(obj)
-        )
+        ):
+            return True
+        # The Links, Music and Files pages of a chat list their files outside
+        # "Messages", and download them there too. On those rows the UIA Value,
+        # a percentage, is what marks a transfer.
+        return cls._has_transfer_value(obj)
+
+    @classmethod
+    def _has_transfer_value(cls, obj):
+        """Tell whether an object outside a message shows a transfer percentage.
+
+        Only a plain percentage counts, so that a button whose value is some other
+        number, such as a volume, is never taken for a transfer.
+        """
+        try:
+            if not _is_file_button(obj):
+                return False
+        except Exception:
+            return False
+        value = cls._read_fresh_value(obj)
+        if not _TRANSFER_VALUE_RE.match(str(value).strip()):
+            return False
+        return cls._parse_percentage(value) is not None
 
     @classmethod
     def _is_inside_messages(cls, obj):
@@ -1005,6 +1073,11 @@ class File_transfer_progress_tracking:
             try: log.debug("File_transfer_progress_tracking: announcing %d%%" % percentage)
             except: pass
             queueHandler.queueFunction(queueHandler.eventQueue, speech.speakMessage, cls._format_percentage(percentage))
+            try: play_progress_sound(percentage)
+            except Exception:
+                # The sound is optional: a failure here must not keep a finished transfer tracked.
+                try: log.debug("Could not play the progress sound", exc_info=True)
+                except Exception: pass
         if percentage == 100:
             # A completed transfer is terminal for this polling session. A future
             # transfer starts a new session from its value-change or focus event.
@@ -1030,7 +1103,8 @@ class File_transfer_progress_tracking:
             # focusable, so polling the focus itself preserves the user-facing path
             # without touching unrelated UIA objects.
             if not cls._is_transfer_button(obj) or not cls._is_visible(obj):
-                cls._poll_watched(obj)
+                if not cls._poll_watched(obj):
+                    cls._watch_child_transfer(obj)
                 return
             # Log once per focused object so we can verify detection without spam.
             obj_id = id(obj)
@@ -1072,14 +1146,52 @@ class File_transfer_progress_tracking:
     def _poll_watched(cls, focus):
         watched = cls._watched
         if watched is None:
-            return
+            return False
         button, message = watched
         if cls._get_key(focus) != cls._get_key(message):
             # The focus moved on. Coming back to the message watches it again.
             cls._watched = None
-            return
+            return False
         # The first reading is kept quiet: the message already said its progress.
         cls.handle_progress(button, known_transfer_button=True)
+        return True
+
+    @classmethod
+    def _watch_child_transfer(cls, focus):
+        """Follow a transfer that a focused row of a file list shows.
+
+        A chat's Links, Music and Files pages put a file's download on a button
+        inside the row, and the focus stays on the row. The button is looked for
+        once per focused row, never on every tick.
+        """
+        try: key = cls._get_key(focus)
+        except Exception: return
+        if key == cls._child_scan_key:
+            return
+        cls._child_scan_key = key
+        try:
+            if focus.role != Role.LISTITEM:
+                return
+        except Exception:
+            return
+        if cls._is_inside_messages(focus):
+            # A message's tree is left alone: some XAML providers block for seconds while
+            # they expose their children. A message's transfers are watched by Space instead.
+            return
+        try: children = tuple(focus.children or ())
+        except Exception: return
+        if len(children) > 12:
+            return
+        for child in children:
+            try:
+                if child.role != Role.BUTTON: continue
+            except Exception:
+                continue
+            if cls._parse_percentage(cls._read_fresh_value(child)) is None:
+                continue
+            cls._watched = (child, focus)
+            cls.start()
+            return
 
     @classmethod
     def _scheduled_tick(cls, generation):
@@ -1126,6 +1238,7 @@ class File_transfer_progress_tracking:
         cls._last_value = {}
         cls._last_logged_id = None
         cls._watched = None
+        cls._child_scan_key = None
 
 class File_transfer_progress_button:
     def event_valueChange(self):
@@ -4825,8 +4938,11 @@ class AppModule(appModuleHandler.AppModule):
                     File_transfer_progress_tracking._read_fresh_value(obj)
                 ) is not None
             ):
-                # A file's download or upload, announced as it progresses (5.5.3)
-                clsList.insert(0, MediaActionButton)
+                # A file's download or upload, announced as it progresses (5.5.3).
+                # The Download/Play naming belongs to a message's buttons; a file
+                # list names its own rows, so it gets the progress class only.
+                if File_transfer_progress_tracking._is_inside_messages(obj):
+                    clsList.insert(0, MediaActionButton)
                 clsList.insert(0, File_transfer_progress_button)
             elif (
                 isinstance(obj, UIA)
