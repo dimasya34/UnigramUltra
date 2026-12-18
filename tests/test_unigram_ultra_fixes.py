@@ -270,7 +270,7 @@ def test_persian_data_entries_are_complete():
 
 
 def test_legacy_config_migrates_from_unigramplus_ini_once(tmp_path):
-	ns = {"os": __import__("os"), "shutil": shutil}
+	ns = {"os": __import__("os"), "shutil": shutil, "lang": "en"}
 	module = _parse(CNF_PATH)
 	cnf_cls = next(node for node in module.body if isinstance(node, ast.ClassDef) and node.name == "cnf")
 	exec(compile(ast.Module(body=[cnf_cls], type_ignores=[]), str(CNF_PATH), "exec"), ns)
@@ -652,3 +652,137 @@ def test_alt_t_announces_profile_status_from_children_and_uia_fallback():
 	ns["script_read_prifile_name"](app, None)
 	assert spoken == ["Sara, last seen 5 minutes ago"]
 	assert saved["profile name"] is fallback_profile
+
+
+def test_progress_sound_frequency_and_enhanced_tones_override(monkeypatch):
+	beeps = []
+	enabled = {"play_progress_sound": True}
+	ns = {
+		"conf": SimpleNamespace(get=lambda key, default=None: enabled.get(key, default)),
+		"tones": SimpleNamespace(beep=lambda freq, dur: beeps.append((freq, dur))),
+		"log": SimpleNamespace(debug=lambda *args, **kwargs: None),
+	}
+	_load_top_functions(UNIGRAM_PATH, ["_progress_tone_range", "play_progress_sound"], ns)
+
+	# Default range 220..1760 Hz: logarithmic scale gives 220, ~622, 1760
+	monkeypatch.delitem(__import__("sys").modules, "config", raising=False)
+	assert ns["play_progress_sound"](0) is True
+	assert ns["play_progress_sound"](50) is True
+	assert ns["play_progress_sound"](100) is True
+	assert beeps == [(220, 40), (622, 40), (1760, 40)]
+
+	# Respects Enhanced Tones panMinHz / panMaxHz when configured
+	beeps.clear()
+	fake_config = SimpleNamespace(conf={"enhancedTones": {"panMinHz": 300, "panMaxHz": 1200}})
+	monkeypatch.setitem(__import__("sys").modules, "config", fake_config)
+	assert ns["play_progress_sound"](0) is True
+	assert ns["play_progress_sound"](50) is True
+	assert ns["play_progress_sound"](100) is True
+	assert beeps == [(300, 40), (600, 40), (1200, 40)]
+
+	# Invalid range falls back safely to 220..1760 Hz
+	beeps.clear()
+	fake_config.conf["enhancedTones"] = {"panMinHz": 500, "panMaxHz": 400}
+	assert ns["play_progress_sound"](100) is True
+	assert beeps == [(1760, 40)]
+
+	# Disabled setting plays nothing
+	beeps.clear()
+	enabled["play_progress_sound"] = False
+	assert ns["play_progress_sound"](50) is False
+	assert beeps == []
+
+
+def test_cnf_coerces_string_booleans_and_corrupted_integers():
+	module = _parse(CNF_PATH)
+	spec_node = next(
+		node for node in module.body
+		if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "spec"
+	)
+	cnf_cls = next(node for node in module.body if isinstance(node, ast.ClassDef) and node.name == "cnf")
+	ns = {"os": __import__("os"), "shutil": shutil, "lang": "en"}
+	exec(compile(ast.Module(body=[spec_node, cnf_cls], type_ignores=[]), str(CNF_PATH), "exec"), ns)
+
+	class FakeConf(dict):
+		def __init__(self, initial):
+			super().__init__(initial)
+			self.writes = 0
+
+		def write(self):
+			self.writes += 1
+
+	instance = ns["cnf"].__new__(ns["cnf"])
+	instance.conf = FakeConf({
+		"play_progress_sound": "False",
+		"play_typing_sound": "True",
+		"fileTransferProgressInterval": "15",
+	})
+	instance._coerce_types()
+	assert instance.get("play_progress_sound") is False
+	assert instance.get("play_typing_sound") is True
+	assert instance.get("fileTransferProgressInterval") == 15
+
+	# Corrupted integer falls back to spec default (1) instead of crashing wx.SpinCtrl
+	instance.conf["fileTransferProgressInterval"] = "not-a-number"
+	instance._coerce_types()
+	assert instance.get("fileTransferProgressInterval") == 1
+
+	# Bool passed to an integer key or string passed to bool via set() are coerced cleanly
+	instance.set("play_progress_sound", "yes")
+	assert instance.get("play_progress_sound") is True
+	instance.set("fileTransferProgressInterval", "25")
+	assert instance.get("fileTransferProgressInterval") == 25
+	instance.set("fileTransferProgressInterval", True)
+	assert type(instance.get("fileTransferProgressInterval")) is int
+
+
+def test_shared_media_child_transfer_watches_only_active_file_buttons():
+	module = _parse(UNIGRAM_PATH)
+	re_node = next(
+		node for node in module.body
+		if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "_TRANSFER_VALUE_RE"
+	)
+	tracker_cls = next(
+		node for node in module.body
+		if isinstance(node, ast.ClassDef) and node.name == "File_transfer_progress_tracking"
+	)
+	roles = SimpleNamespace(BUTTON="button", LINK="link", LISTITEM="listitem")
+	starts = []
+	ns = {
+		"re": __import__("re"),
+		"Role": roles,
+		"_is_file_button": lambda obj: getattr(obj, "is_file_button", False),
+		"_find_ancestor_by_automation_id": lambda obj, aids, max_depth=10: getattr(obj, "in_messages", False) or None,
+	}
+	exec(compile(ast.Module(body=[re_node, tracker_cls], type_ignores=[]), str(UNIGRAM_PATH), "exec"), ns)
+	tracker = ns["File_transfer_progress_tracking"]
+	tracker._read_fresh_value = classmethod(lambda cls, obj: obj.value)
+	tracker.start = classmethod(lambda cls: starts.append(True))
+
+	# Non-file button with numeric value (e.g. volume "80") must NOT be watched
+	volume_btn = _make_node(role=roles.BUTTON, value="80", file_button=False)
+	fake_file_btn = _make_node(role=roles.BUTTON, value="80", file_button=True)
+	completed_btn = _make_node(role=roles.BUTTON, value="100%", file_button=True)
+	row_ignore = _make_node(role=roles.LISTITEM, children=[volume_btn, fake_file_btn, completed_btn])
+	tracker._watched = None
+	tracker._child_scan_key = None
+	tracker._watch_child_transfer(row_ignore)
+	assert tracker._watched is None
+	assert starts == []
+
+	# Active download FileButton with Persian digits ("۴۵%") in Shared Media IS watched
+	active_btn = _make_node(role=roles.BUTTON, value="۴۵%", file_button=True)
+	row_active = _make_node(role=roles.LISTITEM, children=[active_btn])
+	tracker._watched = None
+	tracker._child_scan_key = None
+	tracker._watch_child_transfer(row_active)
+	assert tracker._watched == (active_btn, row_active)
+	assert starts == [True]
+
+	# Rows inside Messages are skipped to avoid blocking on complex XAML trees
+	row_in_msgs = _make_node(role=roles.LISTITEM, children=[active_btn])
+	row_in_msgs.in_messages = True
+	tracker._watched = None
+	tracker._child_scan_key = None
+	tracker._watch_child_transfer(row_in_msgs)
+	assert tracker._watched is None

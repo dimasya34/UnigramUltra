@@ -1187,7 +1187,10 @@ class File_transfer_progress_tracking:
                 if child.role != Role.BUTTON: continue
             except Exception:
                 continue
-            if cls._parse_percentage(cls._read_fresh_value(child)) is None:
+            if not cls._has_transfer_value(child):
+                continue
+            pct = cls._parse_percentage(cls._read_fresh_value(child))
+            if pct is None or pct >= 100:
                 continue
             cls._watched = (child, focus)
             cls.start()

@@ -917,6 +917,11 @@ msgstr "%d درصد"
 msgid "File transfer progress announcement interval (percent):"
 msgstr "فاصله اعلام پیشرفت انتقال فایل (درصد):"
 
+#. TRANSLATORS: Checkbox to play NVDA's progress tone with each announced percentage
+#: addon/GlobalPlugins/UnigramUltra/__init__.py:418
+msgid "Play a sound together with each announced percentage"
+msgstr "پخش صدا همراه با اعلام هر درصد پیشرفت"
+
 #. Translators: the name of the message edit field. %s is the open chat's
 #. name, or the topic's name in a forum topic.
 #: addon\appModules\unigram.py:1057

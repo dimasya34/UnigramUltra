@@ -139,6 +139,7 @@ class cnf:
     LEGACY_CONFIG_FILENAME = "UnigramPlus.ini"
     # The type of each boolean and integer setting, read from the spec once.
     _SPEC_TYPES = None
+    _SPEC_INT_DEFAULTS = None
 
     @classmethod
     def _spec_types(cls):
@@ -150,16 +151,27 @@ class cnf:
         """
         if cls._SPEC_TYPES is None:
             types = {}
+            int_defaults = {}
             for line in spec:
                 name, separator, rule = line.partition("=")
                 if not separator:
                     continue
+                key = name.strip()
                 rule = rule.strip()
                 if rule.startswith("boolean("):
-                    types[name.strip()] = "boolean"
+                    types[key] = "boolean"
                 elif rule.startswith("integer("):
-                    types[name.strip()] = "integer"
+                    types[key] = "integer"
+                    marker = "default="
+                    idx = rule.find(marker)
+                    if idx != -1:
+                        tail = rule[idx + len(marker):].split(",", 1)[0].rstrip(")").strip()
+                        try:
+                            int_defaults[key] = int(tail)
+                        except ValueError:
+                            pass
             cls._SPEC_TYPES = types
+            cls._SPEC_INT_DEFAULTS = int_defaults
         return cls._SPEC_TYPES
 
     @classmethod
@@ -198,11 +210,12 @@ class cnf:
             if type_ == "boolean":
                 if not isinstance(value, bool):
                     self.conf[key] = str(value).strip().lower() in ("true", "1", "yes", "on")
-            elif type_ == "integer" and not isinstance(value, int):
+            elif type_ == "integer" and (isinstance(value, bool) or not isinstance(value, int)):
                 try:
                     self.conf[key] = int(str(value).strip())
                 except (TypeError, ValueError):
-                    pass
+                    if self._SPEC_INT_DEFAULTS and key in self._SPEC_INT_DEFAULTS:
+                        self.conf[key] = self._SPEC_INT_DEFAULTS[key]
 
     def get(self, key, default=None):
         try:
@@ -214,11 +227,12 @@ class cnf:
         type_ = self._spec_types().get(key)
         if type_ == "boolean" and not isinstance(value, bool):
             value = str(value).strip().lower() in ("true", "1", "yes", "on")
-        elif type_ == "integer" and not isinstance(value, int):
+        elif type_ == "integer" and (isinstance(value, bool) or not isinstance(value, int)):
             try:
                 value = int(value)
             except (TypeError, ValueError):
-                pass
+                if self._SPEC_INT_DEFAULTS and key in self._SPEC_INT_DEFAULTS:
+                    value = self._SPEC_INT_DEFAULTS[key]
         self.conf[key] = value
         self.conf.write()
 
