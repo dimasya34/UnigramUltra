@@ -640,6 +640,9 @@ _STORY_NAME_PREFIXES = ("история от ", "story by ", "story from ")
 _MY_STORY_NAMES = ("моя история", "my story")
 _STORY_LIST_NAMES = ("stories", "истории")
 _SET_EMOJI_STATUS_NAMES = ("set emoji status", "установить эмодзи-статус")
+# Cap for consecutive synthetic Tab skips over the Stories strip: stop forwarding
+# after this many rapid skips so focus cannot loop forever on the strip.
+_STORY_SKIP_CAP = 5
 
 
 def _uia_automation_id(obj):
@@ -676,26 +679,30 @@ def _is_stories_strip_list(obj):
     try:
         if obj.role != Role.LIST:
             return False
-        if _folded_name(obj) in _STORY_LIST_NAMES:
-            return True
+        folded = _folded_name(obj)
+        # Scope name matches to the strip: require the sibling Icon link.
+        if folded in _STORY_LIST_NAMES:
+            return _has_sibling_control(obj, "Icon", Role.LINK)
         if _uia_automation_id(obj) != "ScrollingHost":
             return False
     except Exception:
         return False
     return _has_sibling_control(obj, "Icon", Role.LINK)
 
-
 def _is_emoji_status_link(obj):
     """The icon link beside the Stories strip that sets an emoji status."""
     try:
-        if _folded_name(obj) in _SET_EMOJI_STATUS_NAMES and obj.role in (Role.LINK, Role.BUTTON):
-            return True
-        if obj.role != Role.LINK or _uia_automation_id(obj) != "Icon":
+        if obj.role not in (Role.LINK, Role.BUTTON):
+            return False
+        folded = _folded_name(obj)
+        is_icon = _uia_automation_id(obj) == "Icon"
+        name_matches = folded in _SET_EMOJI_STATUS_NAMES
+        if not (is_icon or name_matches):
             return False
     except Exception:
         return False
+    # Scope to the Stories strip container: require the sibling ScrollingHost list.
     return _has_sibling_control(obj, "ScrollingHost", Role.LIST)
-
 
 def _is_story_object(obj):
     """True for the Stories strip, its rows and links that hide-stories skips."""
@@ -703,9 +710,18 @@ def _is_story_object(obj):
         if _is_stories_strip_list(obj) or _is_emoji_status_link(obj):
             return True
         name = _folded_name(obj)
-        if not name or obj.role not in (Role.LISTITEM, Role.LINK, Role.BUTTON):
-            return False
-        return _is_story_name(name)
+        if name and obj.role in (Role.LISTITEM, Role.LINK, Role.BUTTON) and _is_story_name(name):
+            return True
+        # Structural recognition: any item inside a Stories strip list is a story
+        # item, even when its localized name is not English or Russian.
+        parent = getattr(obj, "parent", None)
+        if parent is not None and obj.role in (Role.LISTITEM, Role.LINK, Role.BUTTON):
+            try:
+                if _is_stories_strip_list(parent):
+                    return True
+            except Exception:
+                pass
+        return False
     except Exception:
         return False
 
@@ -3159,9 +3175,16 @@ class AppModule(appModuleHandler.AppModule):
         if targetList.firstChild:
             targetList = targetList.firstChild
             if targetList.role == Role.BUTTON and targetList.next: targetList =  targetList.next
-            if conf.get("hideStories"):
-                while targetList and _is_story_object(targetList):
+            _hide_stories = False
+            try:
+                _hide_stories = bool(conf.get("hideStories"))
+            except Exception:
+                _hide_stories = False
+            if _hide_stories:
+                _skips = 0
+                while targetList and _skips < _STORY_SKIP_CAP and _is_story_object(targetList):
                     targetList = targetList.next
+                    _skips += 1
             if targetList and targetList.role and targetList.role == Role.LISTITEM:
                 targetList.setFocus()
                 return True
@@ -4188,10 +4211,14 @@ class AppModule(appModuleHandler.AppModule):
         that exact ancestor before NVDA's object-level event queues speech.
         """
         try:
-            if conf.get("hideStories") and _is_story_object(obj):
-                # The Stories strip is a list ancestor of its rows, so NVDA would
-                # still say "Stories, list" when focus passes through it.
-                return
+            if conf.get("hideStories"):
+                try:
+                    if _is_story_object(obj):
+                        # The Stories strip is a list ancestor of its rows, so NVDA would
+                        # still say "Stories, list" when focus passes through it.
+                        return
+                except Exception:
+                    pass
             if (
                 conf.get("suppressMessagesListAnnouncement")
                 and obj.role == Role.LIST
@@ -4577,12 +4604,25 @@ class AppModule(appModuleHandler.AppModule):
     def event_gainFocus(self, obj, nextHandler):
         if self._chat_list_return and self._restore_chat_list_focus(obj):
             return
-        if conf.get("hideStories"):
-            if _is_story_object(obj):
-                # Skip the Stories rows at the top of the chat list: keep tabbing in
-                # the same direction and say nothing on the way.
-                send_key_without_held_modifiers(self._lastTabDirection)
-                return
+        # Reset the consecutive-skip streak whenever we are not about to skip.
+        if not (conf.get("hideStories") and isinstance(obj, UIA)):
+            self._story_skip_streak = 0
+        if conf.get("hideStories") and isinstance(obj, UIA):
+            try:
+                if _is_story_object(obj):
+                    streak = getattr(self, "_story_skip_streak", 0) + 1
+                    self._story_skip_streak = streak
+                    # Stop forwarding after a handful of rapid skips to avoid an
+                    # infinite Tab loop if focus wraps back onto the strip.
+                    if streak <= globals().get("_STORY_SKIP_CAP", 5):
+                        # Skip the Stories rows at the top of the chat list: keep tabbing in
+                        # the same direction and say nothing on the way.
+                        send_key_without_held_modifiers(self._lastTabDirection)
+                        return
+                else:
+                    self._story_skip_streak = 0
+            except Exception:
+                self._story_skip_streak = 0
             try:
                 # A story-like focus that was not recognized still speaks its name.
                 # Leave a note in the NVDA log so its exact shape can be found.
@@ -5012,10 +5052,6 @@ class AppModule(appModuleHandler.AppModule):
     # Processing item initialization - AŽURIRANO prema WhatsApp pristupu
     def chooseNVDAObjectOverlayClasses(self, obj, clsList):
         try:
-            if conf.get("hideStories") and _is_story_object(obj):
-                # Mute the Stories row/link, since event_gainFocus skips it.
-                clsList.insert(0, MuteFocus)
-                return
             # This hook runs for every materialized UIA object, so read the automation id once.
             # Only stable marker objects identify the chat window without a parent walk;
             # focused descendants are handled once in event_gainFocus.
@@ -5024,6 +5060,14 @@ class AppModule(appModuleHandler.AppModule):
                 self._classify_window_surface(obj)
             elif is_recording_button(obj):
                 self._voiceRecordingButton = obj
+            if conf.get("hideStories"):
+                try:
+                    if _is_story_object(obj):
+                        # Mute the Stories row/link, since event_gainFocus skips it.
+                        clsList.insert(0, MuteFocus)
+                        return
+                except Exception:
+                    pass
             if obj.role == Role.LISTITEM and obj.name and obj.isFocusable:
                 parent = obj.parent
                 if parent.UIAAutomationId == "ChatFolders":
