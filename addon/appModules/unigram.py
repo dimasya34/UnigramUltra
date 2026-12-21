@@ -5062,7 +5062,19 @@ class AppModule(appModuleHandler.AppModule):
                 self._voiceRecordingButton = obj
             if conf.get("hideStories"):
                 try:
-                    if _is_story_object(obj):
+                    _name = _folded_name(obj)
+                    # Only name-based detection here: accessing obj.parent / siblings on
+                    # every materialized object can block on XAML providers. Localized
+                    # story items are still skipped (and silenced) in event_gainFocus.
+                    if (
+                        _name
+                        and obj.role in (Role.LISTITEM, Role.LINK, Role.BUTTON, Role.LIST)
+                        and (
+                            _is_story_name(_name)
+                            or _name in _STORY_LIST_NAMES
+                            or _name in _SET_EMOJI_STATUS_NAMES
+                        )
+                    ):
                         # Mute the Stories row/link, since event_gainFocus skips it.
                         clsList.insert(0, MuteFocus)
                         return
